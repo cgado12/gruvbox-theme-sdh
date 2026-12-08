@@ -1,0 +1,58 @@
+/* Gruvbox - Settings page (sidebar + content panel).
+ *
+ * Focus/paint for individual rows stays in shared.css: the row carrying the
+ * inline --indent-level style animates, while the slider/toggle stays clear.
+ */
+
+/* Settings layout row.
+ * NOTE: `_3nkwN7FnNLLppYbvNVJToy` resolves to `vrdashboard_DashboardBar` in
+ * CSS Loader's mappings, not a settings class. Steam's bundle may reuse the
+ * hash, but this rule is worth verifying on-device: if it only hits the VR
+ * dashboard bar, it does nothing for Settings. */
+._3nkwN7FnNLLppYbvNVJToy {
+  color: var(--gruvbox-fg-dim) !important;
+}
+
+/* Left category sidebar.
+ * Snapshot hash, NOT in CSS Loader's mappings, and there is no stable anchor
+ * for it in the reference CSS. Re-check against a fresh `sp.css` on update. */
+._1d6VIquCc410kNE7rDAje6 {
+  background-color: var(--gruvbox-bg-soft) !important;
+}
+
+/* Right content panel. Same caveat as the sidebar hash above. */
+._3BHpvcaTkSz05vH5Q5DsIB {
+  background-color: var(--gruvbox-bg) !important;
+}
+
+/* --- Rows / controls --------------------------------------------------- */
+/* The inline --indent-level style is the stable row hook (no class hash). */
+[style*="--indent-level"] {
+  background-color: var(--gruvbox-bg-soft) !important;
+}
+
+/* Toggle track/fill: ARIA switch child first, current class as fallback. */
+[style*="--indent-level"] [role="switch"] > div,
+[style*="--indent-level"] [class*="_2bl0iQ9"] {
+  background-color: var(--gruvbox-bg2) !important;
+}
+[style*="--indent-level"] [role="switch"] > div::before,
+[style*="--indent-level"] [class*="_2bl0iQ9"]::before {
+  background-color: var(--gruvbox-accent) !important;
+}
+
+/* Stable Dialog* controls inside settings rows. */
+[style*="--indent-level"] .DialogDropDown {
+  background-color: var(--gruvbox-bg1) !important;
+}
+[style*="--indent-level"] .DialogDropDown:hover {
+  background-color: var(--gruvbox-bg2) !important;
+}
+[style*="--indent-level"] .DialogInput,
+[style*="--indent-level"] .DialogInput_Wrapper {
+  background-color: var(--gruvbox-bg1) !important;
+}
+[style*="--indent-level"] .DialogCheckbox {
+  background-color: var(--gruvbox-bg1) !important;
+  border-color: var(--gruvbox-bg3) !important;
+}

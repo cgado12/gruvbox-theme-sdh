@@ -1,0 +1,80 @@
+/* Gruvbox - MainMenu (Steam button menu) and the app-running overlay.
+ *
+ * The MainMenu container is a full-screen overlay root and stays transparent
+ * so the game is visible behind the menu. Only the menu panel is painted.
+ */
+
+/* --- Panel + full height ------------------------------------------------ */
+/* Stock: height:calc(100% - var(--basicui-header-height) - 40px) with 40px
+ * top/bottom margins. Fill from below the header to the bottom instead. Use
+ * Steam's 0px fallback (the height/margin change is not in the stock
+ * transition-property list, so open/close does not snap). */
+.mainmenu_Menu_23IDi {
+  background-color: var(--gruvbox-bg) !important;
+}
+.mainmenu_Menu_23IDi:not(.mainmenu_VR_1ABsh) {
+  height: calc(100% - var(--basicui-header-height, 0px)) !important;
+  margin-top: var(--basicui-header-height, 0px) !important;
+  margin-bottom: 0 !important;
+}
+/* VR keeps its compact margin:0 layout; only make the height variable-safe. */
+.mainmenu_Menu_23IDi.mainmenu_VR_1ABsh {
+  height: calc(100% - var(--basicui-header-height, 0px) - 40px) !important;
+}
+.mainmenu_Container_3vzvO {
+  background-color: transparent !important;
+}
+.mainmenu_ViewPlaceholder_1PGlK {
+  background-color: transparent !important;
+}
+
+/* --- Items -------------------------------------------------------------- */
+.mainmenu_Item_2w9Tp {
+  color: var(--gruvbox-fg-dim) !important;
+}
+.mainmenu_Item_2w9Tp:is(:hover, :focus, .gpfocus) {
+  color: var(--gruvbox-fg) !important;
+}
+.mainmenu_ItemLabel_3x-ZK,
+.mainmenu_ItemIcon_3xZ3Z {
+  color: inherit !important;
+}
+.mainmenu_Item_2w9Tp:is(:focus, .gpfocus) {
+  background-color: var(--gruvbox-focus-overlay) !important;
+  animation: gruvbox-focus-dark 0.5s cubic-bezier(0.17, 0.45, 0.14, 0.83) forwards !important;
+  outline: none !important;
+}
+.mainmenu_ActiveDot_1uLVH {
+  background-color: var(--gruvbox-accent) !important;
+}
+.mainmenu_Blocked_1OasT {
+  color: var(--gruvbox-fg-faint) !important;
+}
+.mainmenu_FooterBoxShadow_3kHmf {
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.35) !important;
+}
+/* Fullscreen/VR active item keeps Steam's light focus fill, recolored. */
+.mainmenu_Menu_23IDi.mainmenu_VR_1ABsh .mainmenu_Item_2w9Tp.mainmenu_Active_10bq5 {
+  background-color: var(--gruvbox-fg) !important;
+  color: var(--gruvbox-bg-hard) !important;
+}
+
+/* --- App-running overlay ------------------------------------------------ */
+.mainmenuapprunning_NavigationBox,
+.mainmenuapprunning_NavigationBox_36vNU,
+.mainmenuapprunning_NavigationColumn_27FEg,
+.mainmenuapprunning_NavigationMenuItem_1G0K4,
+.mainmenuapprunning_SwitchAppsTitle_1WlX2,
+.mainmenuapprunning_ActiveContent,
+.mainmenuapprunning_ActiveContent_3cU2E {
+  color: var(--gruvbox-fg) !important;
+}
+.mainmenuapprunning_NavigationMenuItem_1G0K4:is(:focus, .gpfocus) {
+  color: var(--gruvbox-fg) !important;
+}
+.mainmenuapprunning_OverlayNotes,
+.mainmenuapprunning_OverlayNotes_3UmDR,
+.mainmenuapprunning_OverlayGuides {
+  background-color: var(--gruvbox-bg-soft) !important;
+  color: var(--gruvbox-fg) !important;
+}

@@ -1,0 +1,59 @@
+/* Gruvbox - toggles, sliders, progress.
+ *
+ * Resting-state color only. Focus is handled in shared.css (accent focus
+ * indicator on checkbox/switch; settings rows highlight the parent row).
+ *
+ * Slider paint uses --gruvbox-slider, which defaults to the accent, and
+ * --gruvbox-slider-thumb, which defaults to the bar colour. The "Slider Color"
+ * and "Slider Handle" options override those independently, so the bar and
+ * the draggable circle can differ.
+ */
+
+/* On-state toggles + progress. */
+[class*="Toggle"][class*="On"],
+[class*="toggle"][class*="on"],
+progress,
+progress::-webkit-progress-value {
+  background-color: var(--gruvbox-accent) !important;
+}
+
+/* Slider "at a stop" state. */
+[class*="Slider"][class*="Active"] {
+  background-color: var(--gruvbox-slider) !important;
+}
+
+/* Newer slider components draw the filled portion with --left-track-color,
+ * declared on the slider root itself (Steam ships Steam-blue #1a9fff). An
+ * element's own custom-property declaration wins over any inherited value,
+ * so this has to match the root. These two prefixes are the two variants in
+ * sp.css; re-check them when Steam updates. */
+[class*="_2_vG6TwMW2XtyLlTEaODH9"],
+[class*="_1AbErMQt3j46sNGHR3IoCb"] {
+  --left-track-color: var(--gruvbox-slider) !important;
+}
+
+/* Unfilled tracks. */
+[class*="SliderTrack"],
+[class*="slidertrack"],
+progress::-webkit-progress-bar,
+input[type="range"]::-webkit-slider-runnable-track {
+  background-color: var(--gruvbox-bg2) !important;
+}
+
+/* Filled portion. */
+[class*="SliderFill"],
+[class*="sliderFill"],
+[class*="SliderTrack"] [class*="Fill"] {
+  background-color: var(--gruvbox-slider) !important;
+}
+
+/* Thumbs / knobs (the circle you drag). */
+[class*="SliderThumb"],
+[class*="sliderThumb"],
+[class*="SliderHandle"],
+[class*="sliderHandle"],
+[class*="SliderKnob"],
+[class*="sliderKnob"],
+input[type="range"]::-webkit-slider-thumb {
+  background-color: var(--gruvbox-slider-thumb) !important;
+}

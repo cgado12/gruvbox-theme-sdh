@@ -1,0 +1,83 @@
+/* Gruvbox - on-screen keyboard.
+ *
+ * virtualkeyboard.css defines every theme (DefaultTheme, Pumpkin, Grape, ...)
+ * on the shared module class `_45rH7-kY4P2uVEb3TxZhm`. Targeting that shared
+ * class (instead of just .DefaultTheme) re-skins Points Shop keyboards too.
+ * CSS Loader remaps the hash on Steam updates.
+ *
+ * Focused keys mirror Steam's default: light fill with dark text. Extended and
+ * toggle-on keys carry the accent, matching Steam's blue extended keys.
+ */
+
+[class*="_45rH7-kY4P2uVEb3TxZhm"] {
+  --background-color: var(--gruvbox-bg) !important;
+  --foreground-color: var(--gruvbox-fg) !important;
+
+  --key-action-button-glyph-color: var(--gruvbox-fg-faint) !important;
+  --key-focused-action-button-left-color: var(--gruvbox-bg-hard) !important;
+  --key-focused-action-button-right-color: var(--gruvbox-bg-hard) !important;
+
+  /* Base keys */
+  --key-color: var(--gruvbox-fg) !important;
+  --key-background-color: var(--gruvbox-bg1) !important;
+  --key-shift-label-color: var(--gruvbox-fg-faint) !important;
+  --key-focused-shift-label-color: var(--gruvbox-bg-hard) !important;
+  --key-focused-color: var(--gruvbox-bg-hard) !important;
+  --key-focused-background-color: var(--gruvbox-fg) !important;
+
+  /* Modifier / function keys */
+  --key-meta-color: var(--gruvbox-fg) !important;
+  --key-meta-background-color: var(--gruvbox-bg-hard) !important;
+  --key-tab-color: var(--gruvbox-fg) !important;
+  --key-tab-background-color: var(--gruvbox-bg-hard) !important;
+  --key-caps-color: var(--gruvbox-fg) !important;
+  --key-caps-background-color: var(--gruvbox-bg-hard) !important;
+  --key-shift-color: var(--gruvbox-fg) !important;
+  --key-shift-background-color: var(--gruvbox-bg-hard) !important;
+  --key-enter-color: var(--gruvbox-fg) !important;
+  --key-enter-background-color: var(--gruvbox-bg-hard) !important;
+  --key-enter-action-button-glyph-color: var(--gruvbox-fg-faint) !important;
+  --key-backspace-color: var(--gruvbox-fg) !important;
+  --key-backspace-background-color: var(--gruvbox-bg-hard) !important;
+  --key-spacebar-color: var(--gruvbox-fg) !important;
+  --key-spacebar-background-color: var(--gruvbox-bg1) !important;
+  --key-spacer-background-color: var(--gruvbox-bg-hard) !important;
+
+  /* Extended keys (Steam's blue) -> Gruvbox accent */
+  --key-extendedkey-background-color: var(--gruvbox-accent) !important;
+  --key-extendedkey-color: var(--gruvbox-on-accent) !important;
+  --key-extendedkey-focused-background-color: var(--gruvbox-fg) !important;
+  --key-extendedkey-focused-color: var(--gruvbox-bg-hard) !important;
+  --key-extendedkey-hover-background-color: var(--gruvbox-accent-dim) !important;
+  --key-extendedkey-hover-color: var(--gruvbox-on-accent) !important;
+
+  /* Dead keys */
+  --key-deadkey-background-color: var(--gruvbox-bg2) !important;
+  --key-deadkeyactive-color: var(--gruvbox-accent) !important;
+  --key-deadkeyinactive-color: var(--gruvbox-fg-faint) !important;
+
+  /* Emoji / picker */
+  --key-emoji-background-color: var(--gruvbox-bg-soft) !important;
+  --key-emoji-category-background-color: var(--gruvbox-bg1) !important;
+  --key-emoji-category-highlight-background-color: var(--gruvbox-accent) !important;
+  --key-emoji-color: var(--gruvbox-fg) !important;
+  --key-emoji-focused-background-color: var(--gruvbox-fg) !important;
+  --key-emoji-focused-color: var(--gruvbox-bg-hard) !important;
+  --key-emoji-row-background-color: var(--gruvbox-bg) !important;
+
+  /* Pointer / toggles / touch feedback */
+  --key-pointer-background-color: var(--gruvbox-accent) !important;
+  --key-pointer-stroke-color: var(--gruvbox-accent) !important;
+  --key-toggleon-background-color: var(--gruvbox-accent) !important;
+  --key-toggleon-color: var(--gruvbox-on-accent) !important;
+  --key-toggleoneshot-background-color: var(--gruvbox-accent-dim) !important;
+  --key-toggleoneshot-color: var(--gruvbox-on-accent) !important;
+  --key-touched-background-color: var(--gruvbox-fg) !important;
+  --key-touched-color: var(--gruvbox-bg-hard) !important;
+
+  /* NightShift glow (Stock cyan/pink) -> Gruvbox accent tiers. */
+  --key-bg-glow: var(--gruvbox-accent-dim) !important;
+  --key-glow-color: var(--gruvbox-accent) !important;
+  --key-glow-color2: var(--gruvbox-purple) !important;
+  --key-glow-color3: var(--gruvbox-yellow) !important;
+}

@@ -1,0 +1,178 @@
+/* Gruvbox - Home and Library.
+ *
+ * Art layers (hero, capsules, carousels) are never painted; shared.css keeps
+ * them transparent. Only the card backing and text are recolored.
+ */
+
+/* Library/home scroll surface (solid backing, no art).
+ * Snapshot hash, NOT in CSS Loader's mappings and with no stable anchor in the
+ * reference CSS. Re-check against a fresh `sp.css` on a Steam update. */
+._1_dNU-dTc7OThSdcgh65Sv {
+  background-color: var(--gruvbox-page) !important;
+}
+
+/* Game card backing: Steam's blue-grey -> Gruvbox brown. */
+._3IWn-2rn7x98o5fDd0rAxb {
+  background-color: var(--gruvbox-bg1) !important;
+}
+
+/* Card focus/hover mirrors Steam's solid fill, recolored to the accent. */
+._3IWn-2rn7x98o5fDd0rAxb:focus,
+._3IWn-2rn7x98o5fDd0rAxb:hover,
+._3IWn-2rn7x98o5fDd0rAxb.gpfocus {
+  background-color: var(--gruvbox-accent-dim) !important;
+}
+
+/* Card label + subtitle (hashed classes, not matched by the generic text rules). */
+._3IWn-2rn7x98o5fDd0rAxb ._1J1LQ0vGtpM3n0xw7XwQM6 {
+  color: var(--gruvbox-fg) !important;
+}
+._3IWn-2rn7x98o5fDd0rAxb ._36QQLBgXFUVTOhU9jMkCWD {
+  color: var(--gruvbox-fg-dim) !important;
+}
+
+/* --- Home / Library background gradients -------------------------------- */
+/* Steam paints blue-grey gradients on the Home shell and Library page.
+ * Stops use the --gruvbox-page-* aliases: their defaults are the original
+ * bg-soft/bg-hard tones, so Warm=No is unchanged; Warm=Yes swaps them to the
+ * mode's warm tone. Cards (bg-soft/bg1) always layer above the page. */
+.libraryhome_Container {
+  background-image: linear-gradient(
+    to bottom,
+    var(--gruvbox-page-top) 0%,
+    var(--gruvbox-bg) 20%,
+    var(--gruvbox-bg-hard) 100%
+  ) !important;
+}
+.libraryhome_LibraryHome {
+  background-image: linear-gradient(
+    to bottom,
+    var(--gruvbox-page-top) 0%,
+    var(--gruvbox-bg) 20%
+  ) !important;
+}
+.GamepadLibrary {
+  background-color: var(--gruvbox-page) !important;
+  background-image: radial-gradient(
+    155.42% 100% at 0% 0%,
+    var(--gruvbox-page-deep) 0%,
+    var(--gruvbox-bg) 100%
+  ) !important;
+}
+.libraryhome_UpdatesContainer {
+  /* Game Mode's .BasicUI variant intentionally clears this gradient. */
+  background-color: transparent !important;
+  background-image: none !important;
+}
+.LibraryHomeMajorUpdates {
+  background-color: var(--gruvbox-bg-soft) !important;
+}
+.library_TopGradient {
+  background-image: linear-gradient(
+    to bottom,
+    var(--gruvbox-bg-hard) 0%,
+    transparent 100%
+  ) !important;
+}
+
+/* --- Home / Library section headings ----------------------------------- */
+.libraryhome_Header {
+  color: var(--gruvbox-fg) !important;
+}
+.libraryhome_Header .libraryhome_Name,
+.libraryhome_Header .libraryhome_Clickable {
+  color: inherit !important;
+}
+.libraryhome_Rule {
+  background-color: var(--gruvbox-bg3) !important;
+}
+.libraryhome_InnerContainer {
+  color: var(--gruvbox-fg-dim) !important;
+}
+
+/* --- Friends / What's New activity cards -------------------------------- */
+/* Friend activity cards: Steam uses blue-grey gradients here. */
+.appactivityday_EventBody,
+.appactivityday_UserStatus {
+  background-color: var(--gruvbox-bg-soft) !important;
+  background-image: none !important;
+}
+.appactivityday_EventBodyDivider {
+  background-color: var(--gruvbox-bg2) !important;
+}
+.appactivityday_AppActivityDate,
+.appactivityday_EventHeadline,
+.appactivityday_TimeStamp,
+.appactivityday_DayPosted {
+  color: var(--gruvbox-fg-faint) !important;
+}
+
+/* What's New cards/events. */
+.libraryhomenewupdates_WhatsNewSettingsContainer {
+  background-color: var(--gruvbox-bg-soft) !important;
+  background-image: none !important;
+}
+.libraryhomenewupdates_PartnerEventRowCapsule_Container:hover
+  .libraryhomenewupdates_EventSummaryContainer,
+.libraryhomenewupdates_PartnerEventRowCapsule_Container.gpfocus
+  .libraryhomenewupdates_EventSummaryContainer,
+.gpfocus > .libraryhomenewupdates_PartnerEventRowCapsule_Container
+  .libraryhomenewupdates_EventSummaryContainer {
+  background-color: var(--gruvbox-focus-overlay-strong) !important;
+}
+.libraryhomenewupdates_EventSummaryType,
+.libraryhomenewupdates_EventTime {
+  color: var(--gruvbox-accent) !important;
+}
+
+/* --- Game details page (appdetails) ------------------------------------- */
+/* Steam paints the details scroll root and its overview column #24282f, and
+ * the "glassy" library style a blue-grey radial (rgb(44,50,61) -> rgb(21,22,22)).
+ * These are page-level containers that sit *behind* the hero/spotlight art, so
+ * they use --gruvbox-page: Warm Background shifts them, art is never painted. */
+.appdetails_ScrollContainer_2l416 {
+  background-color: var(--gruvbox-page) !important;
+}
+.appdetails_Glassy_3Fmxx.appdetails_ScrollContainer_2l416 {
+  background-color: var(--gruvbox-page) !important;
+  background-image: radial-gradient(
+    100% 100% at 45% 35%,
+    var(--gruvbox-page) 0%,
+    var(--gruvbox-bg-hard) 100%
+  ) !important;
+}
+.appdetailsoverview_Container_27RcN
+  .appdetailsoverview_ColumnContainer_OhSdL {
+  background-color: var(--gruvbox-page) !important;
+}
+/* Header scrim uses .appdetailsoverview_BackdropGlass, but Game Mode's
+ * `.BasicUI` variant deliberately clears it (`background: none`), so it is
+ * left alone here rather than forcing a gradient Steam disables. */
+
+/* Play bar + info buttons at the bottom of the details page. Steam sets a
+ * `background` shorthand (gradient over #222830); replace the image and drop
+ * the colour so the transparent top still reveals the hero. */
+.appdetailsplaysection_PlayBar_3fLo1 {
+  background-color: transparent !important;
+  background-image: linear-gradient(
+    to top,
+    var(--gruvbox-page) 18px,
+    rgba(0, 0, 0, 0) 100%
+  ) !important;
+}
+.appdetailsplaysection_GameInfoButton_2v1XD {
+  background-color: var(--gruvbox-bg1) !important;
+}
+
+/* --- Library game list (left rail) -------------------------------------- */
+/* Same #24282f / blue-grey gradient family as the details page. */
+.gamelistbar_Container_3x1Hk {
+  background-image: linear-gradient(
+    to bottom,
+    var(--gruvbox-page) 0%,
+    var(--gruvbox-bg) 30%
+  ) !important;
+}
+.gamelistsectionheader_Container_2sYIg {
+  background-color: var(--gruvbox-bg1) !important;
+}

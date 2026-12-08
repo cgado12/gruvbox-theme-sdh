@@ -1,0 +1,102 @@
+/* Gruvbox - dialogs and context menus.
+ *
+ * Replaces the generic Dialog/Modal/ContextMenu wash that used to live in
+ * shared.css. Focus states for buttons and menu rows stay in shared.css.
+ */
+
+/* Dialog shell + content (verified Game Mode classes).
+ *
+ * The two hashes below are snapshot-specific and NOT in CSS Loader's mappings.
+ * There is no stable anchor for the dialog panel in the reference CSS, and
+ * `[role="dialog"]` is unsafe here: if Steam puts that role on the full-screen
+ * modal shell, painting it would break Game Mode transparency. Left as-is;
+ * re-check against a fresh `sp.css` on a Steam update. */
+._16sYNwqxz6giarbVaRUl7R,
+._33vqr13-jdnjTkKKTh414f,
+.DialogContent {
+  background-color: var(--gruvbox-bg) !important;
+}
+._16sYNwqxz6giarbVaRUl7R {
+  border-color: var(--gruvbox-bg2) !important;
+}
+.DialogControlsSectionHeader {
+  border-color: var(--gruvbox-bg2) !important;
+}
+
+/* Modal + context-menu panels (never buttons, menu rows, scrims, icons or
+ * state classes). `Cover` excludes .chatModalCover (a 50% dim scrim);
+ * `Active` excludes Friend_ContextMenuActive (a row state, not a panel). */
+[class*="Modal"]:not(button):not([class*="Button"]):not([class*="Background"]):not([class*="Overlay"]):not([class*="Cover"]):not([class*="Position"]):not(svg):not([class*="SVGIcon"]),
+[class*="ContextMenu"]:not(button):not([class*="Button"]):not([class*="MenuItem"]):not([class*="menuitem"]):not([class*="Active"]):not(svg):not([class*="SVGIcon"]),
+[role="menu"] {
+  background-color: var(--gruvbox-bg-soft) !important;
+  color: var(--gruvbox-fg) !important;
+  border-color: var(--gruvbox-bg2) !important;
+}
+
+/* BasicUI context menu panel. The panel is one of the menu's children, so
+ * `.BasicUIContextMenu > *` is the stable hook (a no-op if it turns out to be
+ * nested deeper, since the hash fallback stays). It paints any direct child,
+ * which is broader than the old panel-only selector but resolves to the same
+ * colour the menu already uses. The hash is not in CSS Loader's mappings. */
+:is(.BasicUIContextMenu > *, .BasicUIContextMenu .tid_OE5NJWCCVJQP1PfRc) {
+  background-color: var(--gruvbox-bg-soft) !important;
+}
+
+/* Dialog text inputs. */
+._DialogInputContainer {
+  background-color: var(--gruvbox-bg1) !important;
+  color: var(--gruvbox-fg) !important;
+  border-color: var(--gruvbox-bg3) !important;
+}
+.DialogInput.DialogTextInputBase,
+.DialogInput_Wrapper {
+  background-color: var(--gruvbox-bg1) !important;
+  color: var(--gruvbox-fg) !important;
+  border-color: var(--gruvbox-bg3) !important;
+}
+.DialogInputPlaceholder {
+  color: var(--gruvbox-fg) !important;
+}
+
+/* Focused/active input mirrors Steam's light fill with dark text. */
+._DialogInputContainer.gpfocus,
+._DialogInputContainer.Active {
+  background-color: var(--gruvbox-fg) !important;
+  color: var(--gruvbox-bg-hard) !important;
+}
+._DialogInputContainer.gpfocus .DialogInputPlaceholder,
+._DialogInputContainer.Active .DialogInputPlaceholder,
+._DialogInputContainer.Active .DialogListBuilderInput_Input {
+  color: var(--gruvbox-bg-hard) !important;
+}
+
+/* Placeholders (input element itself keeps full-strength text). */
+input::placeholder,
+textarea::placeholder {
+  color: var(--gruvbox-fg-faint) !important;
+}
+
+/* Dropdowns. */
+.DialogDropDown._DialogInputContainer {
+  background-color: var(--gruvbox-bg1) !important;
+}
+.DialogDropDown._DialogInputContainer:hover,
+.DialogDropDown._DialogInputContainer:focus {
+  background-color: var(--gruvbox-bg2) !important;
+  color: var(--gruvbox-fg) !important;
+}
+
+/* Sliders inside dialogs. */
+.DialogSlider_Slider {
+  background-color: var(--gruvbox-bg2) !important;
+}
+.DialogSlider_Grabber {
+  background-color: var(--gruvbox-slider-thumb) !important;
+  background-image: none !important;
+}
+
+/* Checkbox outline. */
+.DialogCheckbox {
+  border-color: var(--gruvbox-bg4) !important;
+}

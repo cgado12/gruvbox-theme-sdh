@@ -1,0 +1,4 @@
+/* Gruvbox slider handle colour - Light Orange */
+:root {
+  --gruvbox-slider-thumb: var(--gruvbox-orange-light);
+}

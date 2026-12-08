@@ -1,0 +1,5 @@
+/* Gruvbox accent - Purple */
+:root {
+  --gruvbox-accent: var(--gruvbox-purple);
+  --gruvbox-accent-dim: var(--gruvbox-purple-dim);
+}

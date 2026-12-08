@@ -1,0 +1,115 @@
+/* Gruvbox - action bars, download/launch buttons, and feature overlays.
+ *
+ * Only verified Game Mode classes. Game Mode toast notifications have no
+ * classes in the reference CSS; they stay on-device-only for now.
+ */
+
+/* Action rows (app details, downloads, context menus).
+ *
+ * Stable hooks: `[role="menuitem"]` for the row and `.gpfocus` for its focused
+ * state. The snapshot hashes are kept as fallbacks because they are NOT in
+ * CSS Loader's classname mappings (absent from both stable and beta), so they
+ * will not remap on a Steam update.
+ *
+ * `:is()` keeps specificity identical to the previous hash-only selectors, so
+ * shared.css still wins menu focus paint in the same places it did before.
+ * `:where()` adds no specificity, so MainMenu rows (which carry only `color`
+ * paint in mainmenu.css) are excluded without disturbing the cascade.
+ */
+:is([role="menuitem"], ._34o03-8cUc3fQX1u650c0L):where(:not([class*="mainmenu" i])) {
+  background-color: var(--gruvbox-bg-soft) !important;
+  color: var(--gruvbox-fg-dim) !important;
+}
+:is([role="menuitem"], ._34o03-8cUc3fQX1u650c0L):where(:not([class*="mainmenu" i])):hover {
+  background-color: var(--gruvbox-bg4) !important;
+}
+:is([role="menuitem"].gpfocus, ._34o03-8cUc3fQX1u650c0L._2XVTVAadkIvrBujZYN5jbL) {
+  background-color: var(--gruvbox-fg) !important;
+  color: var(--gruvbox-bg-hard) !important;
+}
+
+/* Focused download-family actions. */
+:is([role="menuitem"].gpfocus.Download, ._34o03-8cUc3fQX1u650c0L._2XVTVAadkIvrBujZYN5jbL.Download),
+:is([role="menuitem"].gpfocus.Update, ._34o03-8cUc3fQX1u650c0L._2XVTVAadkIvrBujZYN5jbL.Update),
+:is([role="menuitem"].gpfocus.PreLoad, ._34o03-8cUc3fQX1u650c0L._2XVTVAadkIvrBujZYN5jbL.PreLoad),
+:is([role="menuitem"].gpfocus.Install, ._34o03-8cUc3fQX1u650c0L._2XVTVAadkIvrBujZYN5jbL.Install),
+:is([role="menuitem"].gpfocus.Pause, ._34o03-8cUc3fQX1u650c0L._2XVTVAadkIvrBujZYN5jbL.Pause) {
+  background-color: var(--gruvbox-accent) !important;
+  color: var(--gruvbox-on-accent) !important;
+}
+
+/* Stop/cancel stay destructive. */
+:is([role="menuitem"].gpfocus.Stop, ._34o03-8cUc3fQX1u650c0L._2XVTVAadkIvrBujZYN5jbL.Stop),
+:is([role="menuitem"].gpfocus.Cancel, ._34o03-8cUc3fQX1u650c0L._2XVTVAadkIvrBujZYN5jbL.Cancel) {
+  background-color: var(--gruvbox-danger) !important;
+  color: var(--gruvbox-bg-hard) !important;
+}
+
+/* Large gradient CTAs: blue download family -> accent; green play -> green. */
+.Z5iAXBkRFGnwpXsO8ANTl.Download,
+.Z5iAXBkRFGnwpXsO8ANTl.Update,
+.Z5iAXBkRFGnwpXsO8ANTl.PreLoad,
+.Z5iAXBkRFGnwpXsO8ANTl.Resume,
+.Z5iAXBkRFGnwpXsO8ANTl.Pause,
+.Z5iAXBkRFGnwpXsO8ANTl.BorrowApp,
+.Z5iAXBkRFGnwpXsO8ANTl.Install,
+.Z5iAXBkRFGnwpXsO8ANTl.PurchaseApp {
+  background-image: linear-gradient(
+    to right,
+    var(--gruvbox-accent),
+    var(--gruvbox-accent-dim)
+  ) !important;
+  color: var(--gruvbox-on-accent) !important;
+}
+.Z5iAXBkRFGnwpXsO8ANTl.Stream,
+.Z5iAXBkRFGnwpXsO8ANTl.Connect,
+.Z5iAXBkRFGnwpXsO8ANTl.Launch,
+.Z5iAXBkRFGnwpXsO8ANTl.PlayMusic,
+.Z5iAXBkRFGnwpXsO8ANTl.Play {
+  background-image: linear-gradient(
+    to right,
+    var(--gruvbox-green),
+    var(--gruvbox-green-dim)
+  ) !important;
+  color: var(--gruvbox-bg-hard) !important;
+}
+
+/* Stop/cancel keep the destructive affordance. */
+.Z5iAXBkRFGnwpXsO8ANTl.Stop,
+.Z5iAXBkRFGnwpXsO8ANTl.Cancel {
+  background-image: linear-gradient(
+    to right,
+    var(--gruvbox-danger),
+    var(--gruvbox-danger)
+  ) !important;
+  color: var(--gruvbox-bg-hard) !important;
+}
+
+/* Small/translucent CTA variant. */
+._1Fx8AZlgJVycK0GigbHdw2.Download,
+._1Fx8AZlgJVycK0GigbHdw2.Update,
+._1Fx8AZlgJVycK0GigbHdw2.PreLoad,
+._1Fx8AZlgJVycK0GigbHdw2.Resume,
+._1Fx8AZlgJVycK0GigbHdw2.Pause,
+._1Fx8AZlgJVycK0GigbHdw2.BorrowApp,
+._1Fx8AZlgJVycK0GigbHdw2.Install,
+._1Fx8AZlgJVycK0GigbHdw2.PurchaseApp {
+  background-color: var(--gruvbox-accent-dim) !important;
+  background-image: none !important;
+  color: var(--gruvbox-fg) !important;
+}
+._1Fx8AZlgJVycK0GigbHdw2.Stream,
+._1Fx8AZlgJVycK0GigbHdw2.Connect,
+._1Fx8AZlgJVycK0GigbHdw2.Launch,
+._1Fx8AZlgJVycK0GigbHdw2.PlayMusic,
+._1Fx8AZlgJVycK0GigbHdw2.Play {
+  background-color: var(--gruvbox-green-dim) !important;
+  background-image: none !important;
+  color: var(--gruvbox-fg) !important;
+}
+._1Fx8AZlgJVycK0GigbHdw2.Stop,
+._1Fx8AZlgJVycK0GigbHdw2.Cancel {
+  background-color: var(--gruvbox-danger) !important;
+  background-image: none !important;
+  color: var(--gruvbox-bg-hard) !important;
+}

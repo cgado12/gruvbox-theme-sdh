@@ -1,0 +1,361 @@
+/* Gruvbox for Steam Deck - shared.css (Dark Medium default) */
+/* Palette lives in palette.css (injected first via theme.json); only   */
+/* component/behavioral overrides below. Base: morhetz/gruvbox dark      */
+/* medium + bright accents. */
+
+/* --- Base page --- */
+/* Root stays transparent so games show through the UI overlay; surfaces  */
+/* are painted explicitly below. An opaque body turns the whole screen   */
+/* brown when QAM opens over a running game.                              */
+html,
+body {
+  background-color: transparent !important;
+  color: var(--gruvbox-fg) !important;
+}
+
+/* --- Quick Access Menu (QAM) --- */
+/* Hashed classes from template (CSS Loader auto-remaps on Valve updates) + */
+/* generic partial-match fallbacks for forward compatibility. Tabs are    */
+/* intentionally excluded here: their focus/selected states are set below */
+/* so they can keep Steam's default focus geometry.                       */
+.quickaccessmenu_QuickAccessMenu_V0cr-,
+[class*="QuickAccessMenu"] {
+  background-color: var(--gruvbox-bg) !important;
+  color: var(--gruvbox-fg) !important;
+}
+
+/* The title blends into the panel (no banner band); keep its text color. */
+.quickaccessmenu_Title_34nl5,
+[class*="quickaccessmenu_Title"] {
+  color: var(--gruvbox-fg) !important;
+}
+
+[class*="quickaccessmenu_Tab"] {
+  color: var(--gruvbox-fg-dim) !important;
+}
+
+/* --- MainMenu (Steam button menu) --- */
+/* Exclude menu-item classes so the container wash never overrides the    */
+/* default focus background on rows.                                     */
+[class*="MainMenu"]:not([class*="MenuItem"]),
+[class*="mainmenu"]:not([class*="menuitem"]),
+[class*="steammenu"]:not([class*="menuitem"]) {
+  background-color: var(--gruvbox-bg) !important;
+  color: var(--gruvbox-fg) !important;
+}
+
+/* MainMenu overlay roots stay clear so the game shows through (later/higher
+ * priority than the wash above if a readable module class is present). */
+.mainmenu_Container_3vzvO,
+.mainmenu_ViewPlaceholder_1PGlK {
+  background-color: transparent !important;
+}
+
+/* --- Library / Home (SP tab): text only by default --- */
+/* Game art (Clean GameView / Art Hero / Mini Carousel) owns its layers; */
+/* only text is themed here. Surface paint is kept narrow so the in-game  */
+/* QAM overlay can stay transparent over a running game.                  */
+[class*="Library"],
+[class*="library"],
+[class*="gamepadhome"],
+[class*="GamepadHome"],
+[class*="home"] {
+  color: var(--gruvbox-fg);
+}
+
+/* --- In-game overlay backdrop: keep the QAM scrim clear --- */
+/* The QAM panel paints itself; its full-screen backdrop must stay        */
+/* transparent or the game is hidden behind an opaque brown wash.        */
+[class*="QuickAccessMenu"] [class*="Background"],
+[class*="QuickAccessMenu"] [class*="background"],
+[class*="quickaccessmenu_Background"] {
+  background-color: transparent !important;
+}
+
+/* --- Dialog / modal / menu surfaces --- */
+/* Moved to surfaces/dialogs-menus.css so the paint stays out of the focus */
+/* layer; this file keeps only the focus/behavior rules below.            */
+
+/* --- Recent Games: no Gruvbox backgrounds inside the list --- */
+/* Gradient/glow loss on home capsules can only come from opaque wash on  */
+/* ancestors (the glow element itself matches zero theme selectors), so   */
+/* this subtree opts out of background paint wholesale. Text rules stay:  */
+/* cream labels remain readable over art, and stock text colors can't be  */
+/* restored reliably (inherit/initial would clobber stock's own styling,  */
+/* whereas transparent backing cleanly reveals the layers underneath).   */
+[aria-label="Recent Games"],
+[aria-label="Recent Games"] * {
+  background-color: transparent !important;
+}
+
+/* Card focus/hover paint must not pierce the opt-out above: the surface rule
+ * is more specific than the descendant wildcard, so re-assert it here. */
+[aria-label="Recent Games"] ._3IWn-2rn7x98o5fDd0rAxb,
+[aria-label="Recent Games"] ._3IWn-2rn7x98o5fDd0rAxb:hover,
+[aria-label="Recent Games"] ._3IWn-2rn7x98o5fDd0rAxb:focus,
+[aria-label="Recent Games"] ._3IWn-2rn7x98o5fDd0rAxb.gpfocus {
+  background-color: transparent !important;
+}
+
+/* --- Recent-games ancestors: transparent backing (hero cover fix) --- */
+/* The opaque Panel wash on the wrapper/anonymous/inner divs can overlap  */
+/* the hero's lower half (reads as "shrunk"). Exact-depth :has() chains  */
+/* off the stable grid/list labels match only those levels, plus the     */
+/* Panel-anchored grandchild form (immune to grid-label churn); What's   */
+/* New / Trending use aria-labelledby, so their chrome stays brown.      */
+div:has(> div[aria-label="grid"]),
+div:has(> div:has(> div[aria-label="grid"])),
+div:has(> div:has(> div:has(> div[aria-label="grid"]))) {
+  background-color: transparent !important;
+}
+
+/* --- Recent-games wrapper Panel: standalone transparent backing --- */
+/* The Panel two levels above div[aria-label="Recent Games"] (plain div  */
+/* between). Split out of the grouped rule above so it parses, matches,  */
+/* and toggles independently — a single invalid selector in a group kills */
+/* the whole rule. Same transparent longhand, same scoping guarantees.   */
+div.Panel:has(> div > div[aria-label="Recent Games"]) {
+  background-color: transparent !important;
+}
+
+/* --- Game-art passthrough: art plugins own these layers --- */
+/* Later in file so it wins ties with the wash above. background-color only: */
+/* the `background` shorthand would also reset background-image/size/position */
+/* to initial, wiping CSS-painted capsule/hero art and collapsing its box. */
+[class*="RecentGames"],
+[class*="recentgames"],
+[class*="Hero"],
+[class*="hero"],
+[class*="Carousel"],
+[class*="carousel"],
+[class*="TopCapsule"],
+[class*="topcapsule"],
+[class*="HeaderBackground"],
+[class*="headerbackground"],
+[class*="Portrait"],
+[class*="portrait"],
+[class*="Capsule"],
+[class*="capsule"],
+[class*="appportrait"],
+[class*="basicgamecarousel"],
+[class*="gamepadhome"],
+[class*="sharedappdetailsheader"],
+[class*="BackgroundImage"],
+[class*="backgroundimage"] {
+  background-color: transparent !important;
+}
+
+/* --- Text --- */
+[class*="Title"],
+[class*="title"],
+[class*="Header"],
+[class*="header"],
+[class*="Label"],
+[class*="label"] {
+  color: var(--gruvbox-fg) !important;
+}
+
+[class*="Subtitle"],
+[class*="subtitle"],
+[class*="Description"],
+[class*="description"],
+[class*="Secondary"] {
+  color: var(--gruvbox-fg-dim) !important;
+}
+
+/* --- Tabs (Library collections, Home tab row, QAM icon tabs) --- */
+/* Mirror Steam's default tab focus: unselected focus is a solid fill;  */
+/* selected focus is a lighter overlay on the accent pill. No ring.     */
+[role="tab"] {
+  color: var(--gruvbox-fg-dim) !important;
+}
+[role="tab"]:hover {
+  background-color: var(--gruvbox-hover-overlay) !important;
+}
+[role="tab"]:is(:focus, .gpfocus) {
+  outline: none !important;
+}
+[role="tab"]:is(:focus, .gpfocus):not([aria-selected="true"]):not([class*="_2QHMua1"]) {
+  background-color: var(--gruvbox-fg) !important;
+  color: var(--gruvbox-bg-hard) !important;
+  animation: none !important;
+}
+/* Selected tab remains the filled accent pill. */
+[role="tab"]:is([aria-selected="true"], [class*="_2QHMua1"]) {
+  background-color: var(--gruvbox-accent) !important;
+  color: var(--gruvbox-on-accent) !important;
+  animation: none !important;
+}
+/* Selected + focused: Steam uses a translucent white overlay; use cream. */
+[role="tab"]:is([aria-selected="true"], [class*="_2QHMua1"]):is(:focus, .gpfocus) {
+  background-image: linear-gradient(
+    var(--gruvbox-focus-overlay-strong),
+    var(--gruvbox-focus-overlay-strong)
+  ) !important;
+  animation: none !important;
+}
+/* Keep tab labels/icons readable against the inverted focus fill. */
+[role="tab"]:is(:focus, .gpfocus) [class*="Label"],
+[role="tab"]:is(:focus, .gpfocus) [class*="Title"],
+[role="tab"]:is([aria-selected="true"], [class*="_2QHMua1"]) [class*="Label"],
+[role="tab"]:is([aria-selected="true"], [class*="_2QHMua1"]) [class*="Title"] {
+  color: inherit !important;
+}
+[role="tab"]:is([aria-selected="true"], [class*="_2QHMua1"]) svg {
+  fill: currentColor !important;
+}
+
+/* --- Dialog buttons: match Steam's solid focus fill, Gruvbox colors --- */
+/* Steam default focus is #fff/#23262e; Primary is blue; Destructive red.  */
+/* We preserve those fills, only changing the palette. No rings.          */
+button.DialogButton:not([class*="Glyph"]) {
+  background-color: var(--gruvbox-focus-overlay-soft) !important;
+  color: var(--gruvbox-fg) !important;
+}
+button.DialogButton[class*="Primary"] {
+  background-color: var(--gruvbox-accent) !important;
+  color: var(--gruvbox-on-accent) !important;
+}
+button.DialogButton[class*="Destructive"] {
+  background-color: var(--gruvbox-danger) !important;
+  color: var(--gruvbox-bg-hard) !important;
+}
+button.DialogButton:hover:not([class*="Primary"]):not([class*="Destructive"]):not([class*="Glyph"]) {
+  background-color: var(--gruvbox-focus-overlay) !important;
+}
+button.DialogButton:is(:focus, .gpfocus):not([class*="Primary"]):not([class*="Destructive"]):not([class*="Glyph"]) {
+  background-color: var(--gruvbox-fg) !important;
+  color: var(--gruvbox-bg-hard) !important;
+  outline: none !important;
+}
+button.DialogButton[class*="Primary"]:is(:focus, .gpfocus) {
+  background-color: var(--gruvbox-accent) !important;
+  color: var(--gruvbox-on-accent) !important;
+  outline: none !important;
+}
+button.DialogButton[class*="Destructive"]:is(:focus, .gpfocus) {
+  background-color: var(--gruvbox-danger) !important;
+  color: var(--gruvbox-bg-hard) !important;
+  outline: none !important;
+}
+/* Default adds this shadow only inside settings rows. */
+[style*="--indent-level"] button.DialogButton:is(:focus, .gpfocus) {
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25) !important;
+}
+/* Let dialog button labels follow the button's focus/rest color. */
+button.DialogButton [class*="Label"],
+button.DialogButton [class*="Title"] {
+  color: inherit !important;
+}
+
+/* --- Menu rows (STEAM button menus, context menus): default overlay --- */
+/* Hover is a quiet overlay; focus uses the same background treatment as  */
+/* Steam's default rows. No rings/outlines.                              */
+[role="menuitem"]:hover,
+[role="menuitemradio"]:hover,
+[role="menuitemcheckbox"]:hover {
+  background-color: var(--gruvbox-hover-overlay) !important;
+}
+[role="menuitem"]:is(:focus, .gpfocus),
+[role="menuitemradio"]:is(:focus, .gpfocus),
+[role="menuitemcheckbox"]:is(:focus, .gpfocus),
+[class*="MainMenu"] .Focusable:is(:focus, .gpfocus),
+[class*="ContextMenu"] .Focusable:is(:focus, .gpfocus),
+[role="menu"] .Focusable:is(:focus, .gpfocus) {
+  background-color: var(--gruvbox-focus-overlay) !important;
+  color: var(--gruvbox-fg) !important;
+  outline: none !important;
+  animation: none !important;
+}
+
+/* --- Settings rows: Steam's default focus animation, Gruvbox colors --- */
+/* The focused row is the element carrying the inline --indent-level     */
+/* style. The slider/toggle inside must stay transparent; only the row   */
+/* paints, matching Steam's default.                                      */
+@keyframes gruvbox-focus-dark {
+  from {
+    background-color: var(--gruvbox-focus-overlay);
+    color: var(--gruvbox-fg-dim);
+  }
+  to {
+    background-color: var(--gruvbox-focus-overlay-soft);
+    color: var(--gruvbox-fg);
+  }
+}
+
+[style*="--indent-level"].gpfocus,
+[style*="--indent-level"].gpfocuswithin,
+.favoriteElement.gpfocus,
+.favoriteElement.gpfocuswithin,
+.GamepadMode .friend.gpfocus,
+.GamepadMode .friend.gpfocuswithin,
+.GamepadMode .groupName.gpfocus,
+.GamepadMode .groupName.gpfocuswithin {
+  background-color: var(--gruvbox-focus-overlay) !important;
+  animation: gruvbox-focus-dark 0.5s cubic-bezier(0.17, 0.45, 0.14, 0.83) forwards !important;
+  outline: none !important;
+}
+
+[style*="--indent-level"]:not(.gpfocus):not(.gpfocuswithin):hover {
+  background-color: var(--gruvbox-hover-overlay) !important;
+}
+
+/* --- Toggle focus indicator: default is gray; use Gruvbox accent. --- */
+[role="checkbox"].gpfocus::after,
+[role="switch"].gpfocus::after {
+  background-color: var(--gruvbox-accent) !important;
+}
+
+/* --- Power submenu: transparent shell, red destructive rows on highlight --- */
+/* Rows carry tone="destructive" (stable design-system hook, verified     */
+/* against real Power-menu DOM); Sleep and Cancel don't, matching the    */
+/* emphasize list exactly. Shell goes clear ONLY for menus holding        */
+/* destructive rows. Red is reserved for hover/gamepad focus; at rest the */
+/* row uses normal menu text. The :is() raises specificity to match the   */
+/* .Focusable focus rules while this block's later position wins ties.    */
+[role="menu"]:has([tone="destructive"]) {
+  background-color: transparent !important;
+}
+[role="menu"] [tone="destructive"] {
+  color: var(--gruvbox-fg) !important;
+}
+[role="menu"] [tone="destructive"]:is(:hover, :focus, .gpfocus, .gpfocuswithin) {
+  color: var(--gruvbox-danger) !important;
+}
+
+/* --- Toggles / sliders / progress --- */
+/* Resting-state control paint moved to surfaces/controls.css so it loads */
+/* before this focus/behavior layer.                                      */
+
+/* --- Scrollbars --- */
+::-webkit-scrollbar {
+  background-color: var(--gruvbox-bg) !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--gruvbox-bg3) !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--gruvbox-accent-dim) !important;
+}
+
+/* --- Links / highlights --- */
+a {
+  color: var(--gruvbox-blue) !important;
+}
+
+::selection {
+  background-color: var(--gruvbox-accent) !important;
+  color: var(--gruvbox-on-accent) !important;
+}
+
+/* --- Stacking reset: list element only --- */
+/* Narrowed deliberately: unsetting an ancestor's stacking context buried  */
+/* positioned overlays (badge icons, title/playtime labels) under the art */
+/* (observed twice). The list-level unset stays — proven badge-safe. Hero */
+/* coverage is handled through paint (ancestor transparency below), never */
+/* through flattening contexts again.                                      */
+[aria-label="Recent Games"] {
+  z-index: auto !important;
+}

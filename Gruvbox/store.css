@@ -1,0 +1,352 @@
+/* Gruvbox - Steam Store (web).
+ *
+ * Injected only into the store tab, together with palette.css (and the
+ * selected Mode/Accent/Custom Colors). The store is a web page with its own
+ * hardcoded palette plus a token layer (--gpStore*, --gpSystem*, --gpColor*,
+ * v7 --blue/--green/--dark-ctn-bg), so theme by tokens first, then the major
+ * shells. Images/logos/capsules are never reset (background-color longhands
+ * only). This also themes the store web tab in Desktop Mode, by design.
+ *
+ * --gruvbox-store-link/-hover/-price are defined in palette.css and swapped
+ * to the faded tiers by mode-light-medium.css.
+ */
+
+:root {
+  /* Store grey ramp (v6). */
+  --gpStoreDarkestGrey: var(--gruvbox-bg-hard) !important;
+  --gpStoreDarkerGrey: var(--gruvbox-bg) !important;
+  --gpStoreDarkGrey: var(--gruvbox-bg-soft) !important;
+  --gpStoreGrey: var(--gruvbox-bg3) !important;
+  --gpStoreLightGrey: var(--gruvbox-fg-faint) !important;
+  --gpStoreLighterGrey: var(--gruvbox-fg-dim) !important;
+  --gpStoreLightestGrey: var(--gruvbox-fg) !important;
+
+  /* System grey ramp. */
+  --gpSystemDarkestGrey: var(--gruvbox-bg-hard) !important;
+  --gpSystemDarkerGrey: var(--gruvbox-bg-soft) !important;
+  --gpSystemDarkGrey: var(--gruvbox-bg1) !important;
+  --gpSystemGrey: var(--gruvbox-bg4) !important;
+  --gpSystemLightGrey: var(--gruvbox-fg-faint) !important;
+  --gpSystemLighterGrey: var(--gruvbox-fg-dim) !important;
+  --gpSystemLightestGrey: var(--gruvbox-fg) !important;
+
+  /* Store accent/status colors. */
+  --gpColor-Blue: var(--gruvbox-blue) !important;
+  --gpColor-BlueHi: var(--gruvbox-aqua) !important;
+  --gpColor-ChalkyBlue: var(--gruvbox-blue) !important;
+  --gpColor-DustyBlue: var(--gruvbox-blue-dim) !important;
+  --gpColor-LightBlue: var(--gruvbox-blue) !important;
+  --gpColor-Green: var(--gruvbox-green-dim) !important;
+  --gpColor-GreenHi: var(--gruvbox-green) !important;
+  --gpColor-Orange: var(--gruvbox-accent) !important;
+  --gpColor-Red: var(--gruvbox-red-dim) !important;
+  --gpColor-RedHi: var(--gruvbox-red) !important;
+  --gpColor-Yellow: var(--gruvbox-yellow) !important;
+
+  /* Gradients / translucent panels. */
+  --gpGradient-StoreBackground: linear-gradient(
+    180deg,
+    var(--gruvbox-page-top) 0%,
+    var(--gruvbox-bg) 80%
+  ) !important;
+  --gpBackground-DarkHard: var(--gruvbox-bg-hard) !important;
+  --gpBackground-DarkMedium: var(--gruvbox-bg) !important;
+  --gpBackground-DarkSoft: var(--gruvbox-bg-soft) !important;
+  --gpBackground-DarkSofter: var(--gruvbox-bg1) !important;
+
+  /* v7 tokens. */
+  --blue: var(--gruvbox-accent) !important;
+  --green: var(--gruvbox-green) !important;
+  --bright-teal: var(--gruvbox-aqua) !important;
+  --dark-ctn-bg: var(--gruvbox-bg-soft) !important;
+  --dark-ctn-bg-gradient: linear-gradient(
+    180deg,
+    var(--gruvbox-bg-soft) 0%,
+    var(--gruvbox-bg) 100%
+  ) !important;
+  --dimmestlight-fg: var(--gruvbox-focus-overlay-soft) !important;
+  --dimlight-fg: var(--gruvbox-focus-overlay) !important;
+  --blue-gradient-bg-bold: linear-gradient(
+    180deg,
+    var(--gruvbox-accent) 0%,
+    var(--gruvbox-accent-dim) 100%
+  ) !important;
+  --blue-gradient-bg-muted: linear-gradient(
+    180deg,
+    var(--gruvbox-bg-soft) 0%,
+    var(--gruvbox-bg) 100%
+  ) !important;
+  --blue-translucent: var(--gruvbox-focus-overlay-soft) !important;
+  --blue-translucent-light: var(--gruvbox-focus-overlay) !important;
+
+  /* Page/section backgrounds (v7 + seasonal sale tokens). */
+  --page-background: var(--gruvbox-page) !important;
+  --price-dark-bg: var(--gruvbox-page) !important;
+  --seasonal-bright: var(--gruvbox-accent) !important;
+  --seasonal-dark: var(--gruvbox-bg-soft) !important;
+  --seasonal-gradient-1: linear-gradient(
+    180deg,
+    var(--gruvbox-page-top) 0%,
+    var(--gruvbox-bg) 100%
+  ) !important;
+  --seasonal-gradient-3: linear-gradient(
+    180deg,
+    rgba(60, 56, 54, 0.7) 0%,
+    rgba(0, 0, 0, 0) 100%
+  ) !important;
+  --seasonal-translucent: var(--gruvbox-focus-overlay-soft) !important;
+  --seasonal-light: var(--gruvbox-bg-soft) !important;
+
+  /* Card/section surfaces + text (v7 home rows). */
+  --light-ctn-bg: rgba(235, 219, 178, 0.08) !important;
+  --light-ctn-bg-hover: rgba(235, 219, 178, 0.18) !important;
+  --light-ctn-bg-gradient: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0) 10%,
+    rgba(60, 56, 54, 0.5) 65%,
+    rgba(80, 73, 69, 0.45) 95%,
+    rgba(80, 73, 69, 0.65) 100%
+  ) !important;
+  --light-ctn-bg-gradient-top-color: rgba(80, 73, 69, 0.65) !important;
+  --light-fg: var(--gruvbox-fg-dim) !important;
+  --midlight-fg: var(--gruvbox-fg-faint) !important;
+  --final-price-color: var(--gruvbox-store-price) !important;
+  --original-price-color: var(--gruvbox-fg-faint) !important;
+  --text-color: var(--gruvbox-fg) !important;
+  --text-muted-color: var(--gruvbox-fg-dim) !important;
+}
+
+/* --- Shells ------------------------------------------------------------- */
+html,
+body.v6,
+body.v7 {
+  background-color: var(--gruvbox-page) !important;
+  color: var(--gruvbox-fg) !important;
+}
+body.v6.game_bg {
+  background-color: var(--gruvbox-page) !important;
+}
+/* v7 paints a blue radial glow over --page-background; remove it. */
+body.v7 {
+  background-color: var(--gruvbox-page) !important;
+  background-image: none !important;
+}
+/* Legacy v6 blue top images. */
+.v6_bg,
+body.blue .v6_bg {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+div#global_header,
+div#global_header .content,
+body.v6 > div#global_header {
+  background-color: var(--gruvbox-bg-hard) !important;
+  border-bottom-color: var(--gruvbox-bg2) !important;
+}
+div#global_header .menuitem {
+  color: var(--gruvbox-fg-dim) !important;
+}
+div#global_header .menuitem.active,
+div#global_header .menuitem:hover {
+  color: var(--gruvbox-fg) !important;
+}
+
+body.v6 div#store_header,
+div#store_header,
+#store_header {
+  background-color: var(--gruvbox-bg-soft) !important;
+}
+
+#store_nav_area .store_nav_bg {
+  background-color: var(--gruvbox-bg-soft) !important;
+  background-image: none !important;
+}
+.store_nav .tab > span {
+  color: var(--gruvbox-fg-dim) !important;
+}
+.store_nav .tab:hover > span,
+.store_nav .tab.focus > span {
+  color: var(--gruvbox-on-accent) !important;
+}
+.store_nav .tab:hover,
+.store_nav .tab.focus {
+  background-color: var(--gruvbox-accent) !important;
+  background-image: none !important;
+}
+
+#footer,
+body.v6.blue #footer {
+  background-color: var(--gruvbox-bg-hard) !important;
+}
+body.v7 #footer.small_footer {
+  background-color: var(--gruvbox-bg-hard) !important;
+}
+.mainmenu_footer,
+.mainmenu_footer a {
+  color: var(--gruvbox-fg-faint) !important;
+}
+.mainmenu_footer a:hover {
+  color: var(--gruvbox-fg) !important;
+}
+
+body.v6 .page_content_ctn.dark,
+body.v7 .page_content_ctn.dark {
+  background-color: var(--gruvbox-page) !important;
+}
+body.v6 .page_content_ctn {
+  color: var(--gruvbox-fg-dim) !important;
+}
+
+.responsive_page_menu_ctn.localmenu .responsive_page_menu {
+  background-color: var(--gruvbox-bg-hard) !important;
+}
+.responsive_page_menu_ctn.localmenu .localmenu_subarea {
+  background-color: var(--gruvbox-bg-soft) !important;
+  color: var(--gruvbox-fg-dim) !important;
+}
+
+/* --- Cards / tabs ------------------------------------------------------- */
+/* background-color only: capsule images and hover art stay intact. */
+.tab_row_item,
+.large .tab_row_item {
+  background-color: var(--gruvbox-bg-soft) !important;
+  background-image: none !important;
+}
+.tab_row_item:hover,
+.tab_row_item.focus,
+.large .tab_row_item:hover {
+  background-color: var(--gruvbox-bg2) !important;
+}
+.tab_item,
+.large .tab_item {
+  background-color: var(--gruvbox-bg-soft) !important;
+}
+.tab_item:hover,
+.large .tab_item:hover {
+  background-color: var(--gruvbox-bg2) !important;
+}
+.tab_item_name,
+.tab_item_title,
+.tab_item_price {
+  color: var(--gruvbox-fg) !important;
+}
+.tab_item_details {
+  color: var(--gruvbox-fg-dim) !important;
+}
+.tab_item_release_date,
+.tab_item_tags,
+.tab_item .release_date {
+  color: var(--gruvbox-fg-faint) !important;
+}
+
+/* Store capsules / gift-card link (stable store classes). */
+.store_capsule:hover {
+  background-color: var(--gruvbox-bg2) !important;
+  background-image: none !important;
+}
+.store_capsule_frame {
+  background-color: transparent !important;
+  background-image: linear-gradient(
+    to bottom,
+    var(--gruvbox-bg-soft) 5%,
+    transparent 95%
+  ) !important;
+}
+.store_capsule .title {
+  color: var(--gruvbox-fg) !important;
+}
+.store_capsule .discount_block > .discount_prices,
+.store_capsule .discount_block.corner_cap_discount > .discount_prices,
+.store_capsule .discount_block.daily_deal_discount > .discount_prices {
+  background-color: var(--gruvbox-bg-soft) !important;
+}
+.home_gift_card_link {
+  background-image: linear-gradient(
+    to right,
+    var(--gruvbox-bg-hard),
+    var(--gruvbox-accent)
+  ) !important;
+}
+
+/* --- Prices / discounts ------------------------------------------------- */
+.discount_pct {
+  background-color: var(--gruvbox-green) !important;
+  color: var(--gruvbox-on-accent) !important;
+}
+.discount_block .discount_prices {
+  background-color: var(--gruvbox-bg) !important;
+}
+.discount_original_price {
+  color: var(--gruvbox-fg-faint) !important;
+  border-bottom-color: var(--gruvbox-fg-faint) !important;
+}
+.discount_final_price {
+  color: var(--gruvbox-store-price) !important;
+}
+.discount_block.no_discount.main_cap_discount {
+  background-color: var(--gruvbox-bg-soft) !important;
+}
+
+/* --- Buttons ------------------------------------------------------------ */
+.btnv6_white_transparent {
+  background-color: var(--gruvbox-bg-soft) !important;
+  color: var(--gruvbox-fg) !important;
+}
+.btnv6_white_transparent > span {
+  color: var(--gruvbox-fg) !important;
+}
+.btnv6_white_transparent:hover {
+  background-color: var(--gruvbox-bg4) !important;
+}
+.btn_green_white_innerfade {
+  background-color: var(--gruvbox-accent) !important;
+  color: var(--gruvbox-on-accent) !important;
+}
+.btn_green_white_innerfade > span {
+  color: inherit !important;
+}
+
+/* --- Text / inputs ------------------------------------------------------ */
+body.v6 h1,
+body.v6 h2,
+body.v6 h3,
+body.v7 h1,
+body.v7 h2,
+body.v7 h3 {
+  color: var(--gruvbox-fg) !important;
+}
+body.v6 a,
+body.v7 a {
+  color: var(--gruvbox-store-link) !important;
+}
+body.v6 a:hover,
+body.v7 a:hover {
+  color: var(--gruvbox-store-link-hover) !important;
+}
+input,
+textarea,
+select {
+  background-color: var(--gruvbox-bg1) !important;
+  color: var(--gruvbox-fg) !important;
+  border-color: var(--gruvbox-bg3) !important;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--gruvbox-fg-faint) !important;
+}
+
+/* --- Scrollbars / selection -------------------------------------------- */
+::-webkit-scrollbar {
+  background-color: var(--gruvbox-bg) !important;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--gruvbox-bg3) !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--gruvbox-accent-dim) !important;
+}
+::selection {
+  background-color: var(--gruvbox-accent) !important;
+  color: var(--gruvbox-on-accent) !important;
+}

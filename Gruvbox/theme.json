@@ -1,0 +1,201 @@
+{
+    "name": "Gruvbox",
+    "author": "cgado12",
+    "version": "v1",
+    "target": "System-Wide",
+    "manifest_version": 8,
+    "description": "Gruvbox retro-groove theme for Steam Deck. Warm backgrounds, cream foreground, orange accent across Game Mode (Home, Library, game details, Settings, Friends/Chat, QAM, MainMenu, dialogs, context menus) plus the on-screen keyboard and the Steam Store web tab. Includes dark hard/soft + light contrast modes, Light Orange and the seven Gruvbox accents, independent slider bar/handle colors, a warm background toggle, and custom color pickers.",
+    "tabs": {
+        "gruvbox_all": ["SP", "QuickAccess", "MainMenu"],
+        "gruvbox_store": ["~https://store.steampowered.com~"]
+    },
+    "inject": {
+        "palette.css": ["gruvbox_all", "gruvbox_store"],
+        "steam-tokens.css": ["gruvbox_all", "gruvbox_store"],
+        "surfaces/base.css": ["gruvbox_all"],
+        "surfaces/qam.css": ["gruvbox_all"],
+        "surfaces/mainmenu.css": ["gruvbox_all"],
+        "surfaces/home-library.css": ["gruvbox_all"],
+        "surfaces/settings.css": ["gruvbox_all"],
+        "surfaces/friends-chat.css": ["gruvbox_all"],
+        "surfaces/dialogs-menus.css": ["gruvbox_all"],
+        "surfaces/controls.css": ["gruvbox_all"],
+        "surfaces/overlays.css": ["gruvbox_all"],
+        "surfaces/downloads.css": ["gruvbox_all"],
+        "keyboard.css": ["gruvbox_all"],
+        "shared.css": ["gruvbox_all"]
+    },
+    "patches": {
+        "Mode": {
+            "type": "dropdown",
+            "default": "Dark Medium",
+            "values": {
+                "Dark Medium": {},
+                "Dark Hard": {
+                    "patches/mode-dark-hard.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Dark Soft": {
+                    "patches/mode-dark-soft.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Light Medium": {
+                    "patches/mode-light-medium.css": ["gruvbox_all", "gruvbox_store"]
+                }
+            }
+        },
+        "Accent": {
+            "type": "dropdown",
+            "default": "Orange",
+            "values": {
+                "Orange": {},
+                "Light Orange": {
+                    "patches/accent-orange-light.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Red": {
+                    "patches/accent-red.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Green": {
+                    "patches/accent-green.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Yellow": {
+                    "patches/accent-yellow.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Blue": {
+                    "patches/accent-blue.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Purple": {
+                    "patches/accent-purple.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Aqua": {
+                    "patches/accent-aqua.css": ["gruvbox_all", "gruvbox_store"]
+                }
+            }
+        },
+        "Slider Color": {
+            "type": "dropdown",
+            "default": "Accent",
+            "values": {
+                "Accent": {},
+                "Light Orange": {
+                    "patches/slider-orange-light.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Orange": {
+                    "patches/slider-orange.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Red": {
+                    "patches/slider-red.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Green": {
+                    "patches/slider-green.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Yellow": {
+                    "patches/slider-yellow.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Blue": {
+                    "patches/slider-blue.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Purple": {
+                    "patches/slider-purple.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Aqua": {
+                    "patches/slider-aqua.css": ["gruvbox_all", "gruvbox_store"]
+                }
+            }
+        },
+        "Slider Handle": {
+            "type": "dropdown",
+            "default": "Match Slider",
+            "values": {
+                "Match Slider": {},
+                "Accent": {
+                    "patches/thumb-accent.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Light Orange": {
+                    "patches/thumb-orange-light.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Orange": {
+                    "patches/thumb-orange.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Red": {
+                    "patches/thumb-red.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Green": {
+                    "patches/thumb-green.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Yellow": {
+                    "patches/thumb-yellow.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Blue": {
+                    "patches/thumb-blue.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Purple": {
+                    "patches/thumb-purple.css": ["gruvbox_all", "gruvbox_store"]
+                },
+                "Aqua": {
+                    "patches/thumb-aqua.css": ["gruvbox_all", "gruvbox_store"]
+                }
+            }
+        },
+        "Warm Background": {
+            "type": "checkbox",
+            "default": "No",
+            "values": {
+                "No": {},
+                "Yes": {
+                    "patches/background-warm.css": ["gruvbox_all", "gruvbox_store"]
+                }
+            }
+        },
+        "Transparent Header": {
+            "type": "checkbox",
+            "default": "No",
+            "values": {
+                "No": {},
+                "Yes": {
+                    "patches/header-transparent.css": ["gruvbox_all"]
+                }
+            }
+        },
+        "Store (Web)": {
+            "type": "checkbox",
+            "default": "Yes",
+            "values": {
+                "No": {},
+                "Yes": {
+                    "store.css": ["gruvbox_store"]
+                }
+            }
+        },
+        "Custom Colors": {
+            "type": "none",
+            "values": {
+                "_": {}
+            },
+            "components": [
+                {
+                    "name": "Background",
+                    "type": "color-picker",
+                    "on": "_",
+                    "default": "#282828",
+                    "css_variable": "gruvbox-bg",
+                    "tabs": ["SP", "QuickAccess", "MainMenu", "gruvbox_store"]
+                },
+                {
+                    "name": "Foreground",
+                    "type": "color-picker",
+                    "on": "_",
+                    "default": "#ebdbb2",
+                    "css_variable": "gruvbox-fg",
+                    "tabs": ["SP", "QuickAccess", "MainMenu", "gruvbox_store"]
+                },
+                {
+                    "name": "Accent",
+                    "type": "color-picker",
+                    "on": "_",
+                    "default": "#fe8019",
+                    "css_variable": "gruvbox-accent",
+                    "tabs": ["SP", "QuickAccess", "MainMenu", "gruvbox_store"]
+                }
+            ]
+        }
+    }
+}

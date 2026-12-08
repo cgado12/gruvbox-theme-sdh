@@ -1,0 +1,31 @@
+/* Gruvbox - base Game Mode shells and shared chrome.
+ *
+ * Only verified, art-free containers are painted here. html/body stay
+ * transparent in shared.css so the in-game QAM overlay keeps the game visible.
+ */
+
+/* Full-screen dialog/preview backings (solid #0e141b, no art overlays):
+ * powermenu_ResumeDialog and customizationsettings_StartupMoviePreviewContainer. */
+._1L-VDdK-L39u1v2bK3OvH8,
+._38XWp_hYqddiIdAOIcWiBK {
+  background-color: var(--gruvbox-bg) !important;
+}
+
+/* QAM panel root (module hash; also covered by [class*="QuickAccessMenu"]). */
+.V0cr-SAnDhzAWmPZdrJQJ {
+  background-color: var(--gruvbox-bg) !important;
+}
+
+/* Header profile chip: Steam tints it red; use the theme accent. */
+#header_profile {
+  color: var(--gruvbox-accent) !important;
+}
+
+/* QAM tab bar: activity/"new" indicator and dim inactive state. */
+._1S76C3gQf4oOTbLdTMVH0m._5lc3T6GeSXWcAwdUPhUjP {
+  background-color: var(--gruvbox-green) !important;
+  color: var(--gruvbox-bg-hard) !important;
+}
+._1S76C3gQf4oOTbLdTMVH0m._8BbyFiC91jdOHFS3ytKh {
+  color: var(--gruvbox-fg-faint) !important;
+}

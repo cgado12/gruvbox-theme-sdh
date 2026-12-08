@@ -1,0 +1,5 @@
+/* Gruvbox accent - Aqua */
+:root {
+  --gruvbox-accent: var(--gruvbox-aqua);
+  --gruvbox-accent-dim: var(--gruvbox-aqua-dim);
+}

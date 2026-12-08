@@ -1,0 +1,64 @@
+/* Gruvbox - Downloads page.
+ *
+ * Steam paints a blue-grey gradient on the page shell, #0e141b sections and
+ * blue progress fills. The module names come from CSSLoader-Mappings and are
+ * remapped at inject time.
+ */
+
+/* Page + section backgrounds. */
+.downloads_DownloadsPage {
+  background-color: var(--gruvbox-bg) !important;
+  background-image: none !important;
+}
+.downloads_Section,
+.downloads_Active,
+.downloads_Empty {
+  background-color: var(--gruvbox-bg) !important;
+}
+.downloads_TopBar {
+  background-color: var(--gruvbox-bg3) !important;
+  background-image: none !important;
+}
+
+/* Headings / rows / text. */
+.downloads_SectionTitle,
+.downloads_Title,
+.downloads_Name,
+.downloads_Status,
+.downloads_Progress {
+  color: var(--gruvbox-fg) !important;
+}
+.downloads_Value,
+.downloads_Text,
+.downloads_Label,
+.downloads_StartTime {
+  color: var(--gruvbox-fg-faint) !important;
+}
+.downloads_Value.downloads_InProgress {
+  color: var(--gruvbox-fg-dim) !important;
+}
+.downloads_Rule,
+.downloads_SectionDivider {
+  background-color: var(--gruvbox-bg2) !important;
+}
+
+/* Progress bar: grey track, accent fill. */
+.downloads_ProgressBar {
+  background-color: var(--gruvbox-bg2) !important;
+}
+.downloads_ProgressBar div {
+  background-color: var(--gruvbox-accent) !important;
+}
+
+/* Row focus mirrors the settings-row overlay (no rings). */
+.downloads_SectionItem:is(:focus, .gpfocus),
+.downloads_SectionItemWrapper:is(.gpfocus, .gpfocuswithin) .downloads_SectionItem {
+  background-color: var(--gruvbox-focus-overlay) !important;
+  animation: gruvbox-focus-dark 0.5s cubic-bezier(0.17, 0.45, 0.14, 0.83) forwards !important;
+  outline: none !important;
+}
+
+/* Speed graph accents. */
+.DownloadGraph {
+  color: var(--gruvbox-accent) !important;
+}

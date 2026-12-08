@@ -1,0 +1,106 @@
+/* Gruvbox palette - canonical dark-medium set + faded tier.
+ *
+ * Values match morhetz/gruvbox (MIT) and gruvbox-contrib's color.table,
+ * cross-checked against https://themata.app/themes/01KGH9V2KYT9SJTRMXEEDNXPYS
+ * (hex values are facts, not copyrightable expression; no code vendored).
+ *
+ * Canonical-name mapping (DeckThemes requires the unique --gruvbox- prefix,
+ * so upstream dark0/neural_* names are aliased here):
+ *   bg-hard/bg/bg-soft/bg1..bg4 = dark0_hard/dark0/dark0_soft/dark1..dark4
+ *   fg/fg-dim = light1/light2; fg-faint = light4; fg-faintest = light3
+ *   (fg suffixes predate this file and are kept verbatim for a zero-diff
+ *   move; canonical light3/light4 order differs — see color.table)
+ *   gray = gray_245/gray_244 #928374
+ *   <color>        = bright_*  (foreground accents on dark surfaces)
+ *   <color>-dim    = neutral_* (background tints / light-mode accents)
+ *   <color>-faded  = faded_*   (accents on light backgrounds; documented,
+ *                               currently unwired — Light Medium still uses
+ *                               neutral dims pending a dedicated change)
+ * Default accent is orange, gruvbox's signature cursor/selection color.
+ */
+
+:root {
+  --gruvbox-bg-hard: #1d2021;
+  --gruvbox-bg: #282828;
+  --gruvbox-bg-soft: #32302f;
+  --gruvbox-bg1: #3c3836;
+  --gruvbox-bg2: #504945;
+  --gruvbox-bg3: #665c54;
+  --gruvbox-bg4: #7c6f64;
+
+  --gruvbox-fg: #ebdbb2;
+  --gruvbox-fg-dim: #d5c4a1;
+  --gruvbox-fg-faint: #a89984;
+  --gruvbox-fg-faintest: #bdae93;
+  --gruvbox-gray: #928374;
+
+  --gruvbox-red: #fb4934;
+  --gruvbox-green: #b8bb26;
+  --gruvbox-yellow: #fabd2f;
+  --gruvbox-blue: #83a598;
+  --gruvbox-purple: #d3869b;
+  --gruvbox-aqua: #8ec07c;
+  --gruvbox-orange: #fe8019;
+
+  /* Soft orange: NOT a morhetz/gruvbox value. Bright orange (#fe8019) is very
+   * saturated; this is the bright orange pulled toward light1 (#ebdbb2) to
+   * give a calmer accent for the Light Orange patch. The dim tier reuses the
+   * standard orange-dim so gradients/tints stay in the gruvbox family. */
+  --gruvbox-orange-light: #f4ae65;
+  --gruvbox-orange-light-dim: var(--gruvbox-orange-dim);
+
+  --gruvbox-red-dim: #cc241d;
+  --gruvbox-green-dim: #98971a;
+  --gruvbox-yellow-dim: #d79921;
+  --gruvbox-blue-dim: #458588;
+  --gruvbox-purple-dim: #b16286;
+  --gruvbox-aqua-dim: #689d6a;
+  --gruvbox-orange-dim: #d65d0e;
+
+  --gruvbox-red-faded: #9d0006;
+  --gruvbox-green-faded: #79740e;
+  --gruvbox-yellow-faded: #b57614;
+  --gruvbox-blue-faded: #076678;
+  --gruvbox-purple-faded: #8f3f71;
+  --gruvbox-aqua-faded: #427b58;
+  --gruvbox-orange-faded: #af3a03;
+
+  --gruvbox-accent: var(--gruvbox-orange);
+  --gruvbox-accent-dim: var(--gruvbox-orange-dim);
+
+  /* Page fills for the large scroll surfaces (Library/Home, Store shells).
+   * Kept separate from --gruvbox-bg so "Warm Background" can shift the page
+   * without touching panels/cards/QAM. Three defaults mirror the original
+   * gradient stops exactly, so the toggle-OFF state is pixel-identical to the
+   * pre-toggle theme:
+   *   --gruvbox-page       flat fill (was --gruvbox-bg)
+   *   --gruvbox-page-top   gradient top stop (was --gruvbox-bg-soft)
+   *   --gruvbox-page-deep  vignette/radial top stop (was --gruvbox-bg-hard)
+   * --gruvbox-page-warm is a derived warm brown (NOT a morhetz value),
+   * deliberately just off the neutral ramp so cards (bg-soft/bg1) still sit
+   * above it. mode-*.css sets its own value. */
+  --gruvbox-page: var(--gruvbox-bg);
+  --gruvbox-page-top: var(--gruvbox-bg-soft);
+  --gruvbox-page-deep: var(--gruvbox-bg-hard);
+  --gruvbox-page-warm: #2b2522;
+
+  /* Sliders follow the accent unless the "Slider Color" patch overrides it.
+   * The thumb defaults to the bar colour; "Slider Handle" overrides just it. */
+  --gruvbox-slider: var(--gruvbox-accent);
+  --gruvbox-slider-thumb: var(--gruvbox-slider);
+
+  /* Semantic UI colors; mode-*.css overrides these for contrast. */
+  --gruvbox-on-accent: #1d2021;
+  --gruvbox-danger: var(--gruvbox-red);
+
+  /* Steam-style focus overlays (no outlines/rings). */
+  --gruvbox-focus-overlay: rgba(235, 219, 178, 0.25);
+  --gruvbox-focus-overlay-soft: rgba(235, 219, 178, 0.15);
+  --gruvbox-focus-overlay-strong: rgba(235, 219, 178, 0.3);
+  --gruvbox-hover-overlay: rgba(235, 219, 178, 0.06);
+
+  /* Store web tab semantic accents (Light Medium swaps to the faded tier). */
+  --gruvbox-store-link: var(--gruvbox-blue);
+  --gruvbox-store-link-hover: var(--gruvbox-aqua);
+  --gruvbox-store-price: var(--gruvbox-green);
+}

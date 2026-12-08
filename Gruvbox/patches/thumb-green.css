@@ -1,0 +1,4 @@
+/* Gruvbox slider handle colour - Green */
+:root {
+  --gruvbox-slider-thumb: var(--gruvbox-green);
+}

@@ -1,0 +1,4 @@
+/* Gruvbox slider colour - Aqua */
+:root {
+  --gruvbox-slider: var(--gruvbox-aqua);
+}

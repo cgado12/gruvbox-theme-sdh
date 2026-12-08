@@ -1,0 +1,5 @@
+/* Gruvbox accent - Red */
+:root {
+  --gruvbox-accent: var(--gruvbox-red);
+  --gruvbox-accent-dim: var(--gruvbox-red-dim);
+}

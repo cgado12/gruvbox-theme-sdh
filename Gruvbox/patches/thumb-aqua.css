@@ -1,0 +1,4 @@
+/* Gruvbox slider handle colour - Aqua */
+:root {
+  --gruvbox-slider-thumb: var(--gruvbox-aqua);
+}

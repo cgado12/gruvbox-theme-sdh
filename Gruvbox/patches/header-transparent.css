@@ -1,0 +1,12 @@
+/* Gruvbox - Transparent Header (opt-in via patch) */
+/* Lets hero art bleed through the top bar. Every header item carries its */
+/* own Panel class, so the bar alone is not enough: items and the search  */
+/* input go transparent too. Scoped to #header (stable ID) so QAM, menus  */
+/* and dialogs keep their solid gruvbox look. ID-anchored specificity      */
+/* (1,0,0) beats the wash's substring selectors regardless of load order. */
+/* Colors-only longhands; <img> avatars are unaffected. */
+#header,
+#header [class*="Panel"],
+#header input {
+  background-color: transparent !important;
+}
