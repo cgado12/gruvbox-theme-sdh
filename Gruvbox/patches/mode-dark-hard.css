@@ -1,0 +1,11 @@
+/* Gruvbox - Dark Hard contrast (#1d2021 base) */
+:root {
+  --gruvbox-bg-hard: #1d2021;
+  --gruvbox-bg: #1d2021;
+  --gruvbox-bg-soft: #282828;
+  --gruvbox-bg1: #32302f;
+  --gruvbox-bg2: #504945;
+
+  /* Warm Background: one warm step off this mode's page tone. */
+  --gruvbox-page-warm: #23201d;
+}

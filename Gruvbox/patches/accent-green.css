@@ -1,0 +1,5 @@
+/* Gruvbox accent - Green */
+:root {
+  --gruvbox-accent: var(--gruvbox-green);
+  --gruvbox-accent-dim: var(--gruvbox-green-dim);
+}

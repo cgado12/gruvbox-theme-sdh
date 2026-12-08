@@ -1,0 +1,5 @@
+/* Gruvbox accent - Light Orange */
+:root {
+  --gruvbox-accent: var(--gruvbox-orange-light);
+  --gruvbox-accent-dim: var(--gruvbox-orange-light-dim);
+}

@@ -1,0 +1,17 @@
+/* Gruvbox - Warm Background
+ *
+ * Shifts the large page fill (Library/Home scroll + gradients, Store shells and
+ * page background) from the neutral --gruvbox-bg to a warmer brown. Panels,
+ * cards, QAM and MainMenu are untouched, so elevation still reads correctly.
+ *
+ * The value is per-mode: palette.css supplies the Dark Medium tone and each
+ * mode-*.css overrides --gruvbox-page-warm, including Light Medium (a deeper
+ * cream that stays lighter than the cards). Do not paint html/body here for
+ * Game Mode — only the page surfaces listed in surfaces/home-library.css and
+ * store.css consume --gruvbox-page.
+ */
+:root {
+  --gruvbox-page: var(--gruvbox-page-warm);
+  --gruvbox-page-top: var(--gruvbox-page-warm);
+  --gruvbox-page-deep: var(--gruvbox-page-warm);
+}

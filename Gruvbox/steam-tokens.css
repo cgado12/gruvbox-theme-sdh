@@ -1,0 +1,108 @@
+/* Gruvbox - Steam design-token bridge.
+ *
+ * Steam Game Mode defines a Radix-style token system at :root:
+ *   --color-greyneutral-1..12, --color-dull-1..12, --color-accent-1..12,
+ *   --color-accent-contrast, --color-text-{light,red,yellow,green}-*.
+ * Steam rewrites --color-accent-* / --color-dull-* at runtime from
+ * [data-accent-color] / [data-dull-color], so every declaration here is
+ * !important to keep the active Gruvbox accent authoritative.
+ *
+ * Only the newer design-system components consume these tokens; most of the
+ * UI uses hardcoded colors and is handled in surfaces/*.css. Values point at
+ * palette.css variables, so Mode/Accent patches and Custom Colors propagate
+ * automatically (including Light Medium, whose palette inverts).
+ */
+
+/* Steam sets the runtime accent/dull tokens on descendant elements carrying
+ * [data-accent-color] / [data-dull-color]; an element's own declaration
+ * outranks an inherited !important value, so target those elements too. */
+:root,
+[data-accent-color],
+[data-dull-color] {
+  /* Neutral scale (surfaces -> borders -> muted text -> text). */
+  --color-greyneutral-1: var(--gruvbox-bg-hard) !important;
+  --color-greyneutral-2: var(--gruvbox-bg) !important;
+  --color-greyneutral-3: var(--gruvbox-bg-soft) !important;
+  --color-greyneutral-4: var(--gruvbox-bg1) !important;
+  --color-greyneutral-5: var(--gruvbox-bg2) !important;
+  --color-greyneutral-6: var(--gruvbox-bg3) !important;
+  --color-greyneutral-7: var(--gruvbox-bg4) !important;
+  --color-greyneutral-8: var(--gruvbox-gray) !important;
+  --color-greyneutral-9: var(--gruvbox-fg-faint) !important;
+  --color-greyneutral-10: var(--gruvbox-fg-faintest) !important;
+  --color-greyneutral-11: var(--gruvbox-fg-dim) !important;
+  --color-greyneutral-12: var(--gruvbox-fg) !important;
+
+  /* Dull scale: neutral controls (checkbox/toggle backgrounds). */
+  --color-dull-1: var(--gruvbox-bg-hard) !important;
+  --color-dull-2: var(--gruvbox-bg) !important;
+  --color-dull-3: var(--gruvbox-bg-soft) !important;
+  --color-dull-4: var(--gruvbox-bg1) !important;
+  --color-dull-5: var(--gruvbox-bg2) !important;
+  --color-dull-6: var(--gruvbox-bg3) !important;
+  --color-dull-7: var(--gruvbox-bg4) !important;
+  --color-dull-8: var(--gruvbox-bg4) !important;
+  --color-dull-9: var(--gruvbox-fg-faint) !important;
+  --color-dull-10: var(--gruvbox-fg-faintest) !important;
+  --color-dull-11: var(--gruvbox-fg-dim) !important;
+  --color-dull-12: var(--gruvbox-fg) !important;
+
+  /* Accent scale: dark tints for backgrounds, solid accent for fills/text. */
+  --color-accent-1: var(--gruvbox-bg-hard) !important;
+  --color-accent-2: var(--gruvbox-bg) !important;
+  --color-accent-3: var(--gruvbox-bg-soft) !important;
+  --color-accent-4: var(--gruvbox-bg1) !important;
+  --color-accent-5: var(--gruvbox-bg2) !important;
+  --color-accent-6: var(--gruvbox-bg3) !important;
+  --color-accent-7: var(--gruvbox-accent-dim) !important;
+  --color-accent-8: var(--gruvbox-accent) !important;
+  --color-accent-9: var(--gruvbox-accent) !important;
+  --color-accent-10: var(--gruvbox-accent) !important;
+  --color-accent-11: var(--gruvbox-accent) !important;
+  --color-accent-12: var(--gruvbox-fg) !important;
+  --color-accent-contrast: var(--gruvbox-on-accent) !important;
+
+  /* Light text scale. */
+  --color-text-light-title: var(--gruvbox-fg) !important;
+  --color-text-light-subtitle: var(--gruvbox-fg) !important;
+  --color-text-light-body: var(--gruvbox-fg-dim) !important;
+  --color-text-light-description: var(--gruvbox-fg-faint) !important;
+  --color-text-light-note: var(--gruvbox-gray) !important;
+
+  /* Status text scales (keep Gruvbox's bright/dim/faded tiers). */
+  --color-text-red-title: var(--gruvbox-red) !important;
+  --color-text-red-subtitle: var(--gruvbox-red) !important;
+  --color-text-red-body: var(--gruvbox-red-dim) !important;
+  --color-text-red-description: var(--gruvbox-red-dim) !important;
+  --color-text-red-note: var(--gruvbox-red-faded) !important;
+
+  --color-text-yellow-title: var(--gruvbox-yellow) !important;
+  --color-text-yellow-subtitle: var(--gruvbox-yellow) !important;
+  --color-text-yellow-body: var(--gruvbox-yellow-dim) !important;
+  --color-text-yellow-description: var(--gruvbox-yellow-dim) !important;
+  --color-text-yellow-note: var(--gruvbox-yellow-faded) !important;
+
+  --color-text-green-title: var(--gruvbox-green) !important;
+  --color-text-green-subtitle: var(--gruvbox-green) !important;
+  --color-text-green-body: var(--gruvbox-green-dim) !important;
+  --color-text-green-description: var(--gruvbox-green-dim) !important;
+  --color-text-green-note: var(--gruvbox-green-faded) !important;
+}
+
+/* Solid steps of the hue scales that real components consume (award ribbons,
+ * achievement progress, promo backgrounds, status outlines). The other hue
+ * steps are only used to build the runtime accent, which is already
+ * overridden above. This keeps Steam blues/plums/ambers off-screen. */
+:root {
+  --color-blue-8: var(--gruvbox-blue) !important;
+  --color-blue-10: var(--gruvbox-blue) !important;
+  --color-plum-10: var(--gruvbox-purple) !important;
+  --color-amber-8: var(--gruvbox-yellow-dim) !important;
+  --color-amber-9: var(--gruvbox-yellow) !important;
+  --color-amber-10: var(--gruvbox-yellow) !important;
+  --color-purple-4: var(--gruvbox-bg1) !important;
+  --color-purple-6: var(--gruvbox-bg2) !important;
+  --color-error-9: var(--gruvbox-danger) !important;
+  --color-warning-9: var(--gruvbox-yellow) !important;
+  --color-success-9: var(--gruvbox-green) !important;
+}

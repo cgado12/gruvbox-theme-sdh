@@ -1,0 +1,139 @@
+/* Gruvbox - Friends and Chat, including the QAM friends/chat tab.
+ *
+ * Row focus stays in shared.css (.friend/.groupName/.favoriteElement use the
+ * ItemFocusAnim-darkGrey equivalent). This file only recolors panels and text.
+ */
+
+/* Friends panel backing (Steam uses a radial gradient; flatten to Gruvbox). */
+.GamepadMode.friendlist {
+  background-color: var(--gruvbox-bg) !important;
+  background-image: none !important;
+}
+.GamepadMode.friendlist.gpfocuswithin {
+  background-color: var(--gruvbox-bg-soft) !important;
+  background-image: none !important;
+}
+.GamepadMode.friendlist.collapsed {
+  background-color: var(--gruvbox-bg-hard) !important;
+}
+
+/* The friends list viewport is a solid focus fill in Steam. */
+.FriendsListContent.gpfocus .friendlistListContainer {
+  background-color: var(--gruvbox-bg2) !important;
+  background-image: none !important;
+}
+
+/* Friend-list tabs. */
+.GamepadMode.friendlist .FriendsListTab {
+  color: var(--gruvbox-fg-faint) !important;
+}
+.GamepadMode.friendlist .FriendsListTab:hover {
+  color: var(--gruvbox-fg-dim) !important;
+}
+.GamepadMode.friendlist .FriendsListTab.Active {
+  color: var(--gruvbox-fg) !important;
+}
+.gpfocus .GamepadMode.friendlist .FriendsListTab,
+.GamepadMode.friendlist .FriendsListTab.gpfocus {
+  color: var(--gruvbox-fg) !important;
+}
+
+/* Header action pills. */
+.GamepadMode.friendlist .TabPanelHeader .NewChatGroupButton,
+.GamepadMode.friendlist .TabPanelHeader .AddFriendButton,
+.GamepadMode.friendlist .TabPanelHeader .FriendsInvitesButton {
+  background-color: var(--gruvbox-hover-overlay) !important;
+  color: var(--gruvbox-fg-dim) !important;
+}
+.GamepadMode.friendlist .TabPanelHeader .NewChatGroupButton.gpfocus,
+.GamepadMode.friendlist .TabPanelHeader .AddFriendButton.gpfocus,
+.GamepadMode.friendlist .TabPanelHeader .FriendsInvitesButton.gpfocus {
+  background-color: var(--gruvbox-bg4) !important;
+  color: var(--gruvbox-fg) !important;
+}
+.GamepadMode.friendlist .FriendsInvitesButton .PendingInviteCount {
+  background-color: var(--gruvbox-danger) !important;
+  color: var(--gruvbox-bg-hard) !important;
+}
+
+/* Stale-data warning. */
+.FriendsListAndChatsSteamDeck .FriendsDataOutofDate div {
+  color: var(--gruvbox-yellow) !important;
+  background-color: var(--gruvbox-bg2) !important;
+}
+
+/* QAM friends tab text. */
+.quickAccessFriendsMessage {
+  color: var(--gruvbox-fg-faint) !important;
+}
+.quickAccessFriends.emptyQuickAccess .quickAccessFriendsMessageDismiss {
+  background-color: var(--gruvbox-bg-soft) !important;
+  color: var(--gruvbox-fg) !important;
+}
+.quickAccessFriends.emptyQuickAccess .quickAccessFriendsMessageDismiss:hover {
+  background-color: var(--gruvbox-bg4) !important;
+}
+.quickAccessFriend .clanName {
+  color: var(--gruvbox-fg-faint) !important;
+}
+.favoriteElement:hover .quickAccessFriend .clanName {
+  color: var(--gruvbox-fg) !important;
+}
+.quickAccessFriends .favoriteElement:hover .friend .playerName {
+  color: var(--gruvbox-fg) !important;
+}
+.playerNameQuickAccessContainer .playerNicknameBracket {
+  color: var(--gruvbox-fg-faint) !important;
+}
+
+/* Chat: message bubbles, text, and input. */
+.GamepadMode .chatWindow .chatEntry {
+  background-color: transparent !important;
+}
+.GamepadMode .chatWindow .chatEntry > *:not(.chatUploadContainer) {
+  background-color: var(--gruvbox-bg-soft) !important;
+}
+.GamepadMode .multiChatDialog.MultiChatDialogFocusWithin .chatWindow .chatEntry > * {
+  background-color: var(--gruvbox-bg-soft) !important;
+}
+.GamepadMode .chatWindow .chatEntry.ChatEntryFocusWithin > *:not(.chatUploadContainer) {
+  background-color: var(--gruvbox-bg2) !important;
+  color: var(--gruvbox-fg) !important;
+}
+
+.GamepadMode .msgText {
+  color: var(--gruvbox-fg) !important;
+}
+.GamepadMode .msgText.MessageFromBlockedUser {
+  color: var(--gruvbox-fg-faint) !important;
+}
+.GamepadMode .msg.serverMsg .msgText {
+  color: var(--gruvbox-blue) !important;
+}
+.GamepadMode .msg div.ChatMessageOpenGraph,
+.GamepadMode .msg div.SteamPublishedFile {
+  background-color: var(--gruvbox-bg-soft) !important;
+  background-image: none !important;
+}
+.GamepadMode .gpfocus .msg div.ChatMessageOpenGraph,
+.GamepadMode .msg div.ChatMessageOpenGraph.gpfocus,
+.GamepadMode .gpfocus .msg div.SteamPublishedFile,
+.GamepadMode .msg div.SteamPublishedFile.gpfocus {
+  background-color: var(--gruvbox-bg2) !important;
+}
+.GamepadMode .msg .ChatMessageOpenGraph_Title {
+  color: var(--gruvbox-blue) !important;
+}
+
+.GamepadMode .chatTextarea {
+  background-color: var(--gruvbox-bg1) !important;
+  color: var(--gruvbox-fg) !important;
+}
+
+/* Chat header status colors. */
+.GamepadMode .FriendChatHeaderSteamDeck .FriendChatHeaderVoiceStatus {
+  color: var(--gruvbox-green) !important;
+}
+.GamepadMode .FriendChatHeaderSteamDeck .FriendChatHeaderUnreadCount {
+  color: var(--gruvbox-yellow) !important;
+}

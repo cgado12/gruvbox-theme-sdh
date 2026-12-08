@@ -1,0 +1,148 @@
+/* Gruvbox - Quick Access Menu shell, heading, tabs and panels.
+ *
+ * QAM module classes come from the CSS Loader class mappings and are remapped
+ * automatically on Steam updates. The panel background itself lives in
+ * base.css/shared.css; this file handles the title spacing, dividers, panel
+ * text and the content-height fallback.
+ */
+
+/* --- Layout ------------------------------------------------------------- */
+/* Steam sizes the QAM content from the header height. When the variable is
+ * missing the calc() is invalid and the panel collapses, so provide Steam's
+ * own 0px fallback. */
+.quickaccessmenu_ViewPlaceholder_2orc8 {
+  top: var(--basicui-header-height, 0px) !important;
+}
+
+/* QAM page/content surfaces: match the panel so the title and section
+ * headings blend instead of sitting on a differently-toned page. */
+.quickaccessmenu_TabContentColumn_2z5NL,
+.quickaccessmenu_AllTabContents_2yKG4,
+.quickaccessmenu_ContentTransition_32AON,
+.quickaccessmenu_TabGroupPanel_1QO7b,
+.quickaccessmenu_PanelOuterNav_2BB6u,
+.QuickAccessScrollPanel {
+  background-color: var(--gruvbox-bg) !important;
+  background-image: none !important;
+}
+/* Bottom fade of the QAM content transition was hardcoded #0e141b. */
+.quickaccessmenu_ContentTransition_32AON::after {
+  background-color: var(--gruvbox-bg) !important;
+  box-shadow: 0 0 40px 40px var(--gruvbox-bg) !important;
+}
+
+/* --- Heading spacing ---------------------------------------------------- */
+/* Stock title: background #0e141b + box-shadow 0 0 7px 12px #0e141b.
+ * Keep the opaque band (so content cannot show through while scrolling) but
+ * recolor it to the panel; remove the blue cast; no right padding (wrap). */
+.quickaccessmenu_Title_34nl5 {
+  padding: 8px 0 4px 16px !important;
+  background-color: var(--gruvbox-bg) !important;
+  background-image: none !important;
+  box-shadow: 0 0 7px 12px var(--gruvbox-bg) !important;
+  white-space: nowrap !important;
+}
+.quickaccessmenu_HeaderContainer_3k5MH {
+  margin-bottom: 0 !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+/* Friends header stock shadow is #0e141b (blue-black). */
+.GamepadMode.friendlist .FriendsListSteamDeckTopSection {
+  box-shadow: none !important;
+}
+.quickaccessmenu_Tabs_3Ag1w {
+  padding-bottom: 8px !important;
+}
+/* Stock draws a 3px white underline on focused friends titles; the theme's
+ * focus model is a background overlay, not an underline. Keep a visible focus
+ * state in case the title itself is focusable. */
+.quickaccessmenu_FriendsTitle_1jWuu::after {
+  display: none !important;
+}
+.quickaccessmenu_FriendsTitle_1jWuu:is(:focus, .gpfocus) {
+  background-color: var(--gruvbox-focus-overlay) !important;
+  animation: gruvbox-focus-dark 0.5s cubic-bezier(0.17, 0.45, 0.14, 0.83) forwards !important;
+  outline: none !important;
+}
+
+/* --- Dividers ----------------------------------------------------------- */
+.quickaccessmenu_Menu_1gJzx::before,
+.quickaccessmenu_Menu_1gJzx::after {
+  background-color: var(--gruvbox-bg2) !important;
+}
+.quickaccessmenu_Tabs_3Ag1w::after {
+  background-color: var(--gruvbox-bg3) !important;
+}
+
+/* --- Panel sections ----------------------------------------------------- */
+.quickaccessmenu_PanelSection_ljJSM,
+.quickaccessmenu_PanelSectionRow_1TJv6,
+.quickaccessmenu_Text_2B2VB {
+  color: var(--gruvbox-fg) !important;
+}
+/* Match the Friends/Favorites header: 8px top / 4px bottom, no banner. */
+.quickaccessmenu_PanelSectionTitle_1JWa5 {
+  padding: 8px 0 4px 16px !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--gruvbox-fg) !important;
+  white-space: nowrap !important;
+}
+.quickaccessmenu_Label_Ks1OT {
+  color: var(--gruvbox-fg-dim) !important;
+}
+
+/* --- Battery / status --------------------------------------------------- */
+.quickaccessmenu_BatterySectionContainer_3N-ap,
+.quickaccessmenu_BatteryPercentageLabel_209R3,
+.quickaccessmenu_BatteryDetailsLabels_m0o-N,
+.quickaccessmenu_BatteryProjectedLabel_1Lj_u,
+.quickaccessmenu_BatteryProjectedValue_1Yq4s,
+.quickaccessmenu_Remaining_2D6Sj {
+  color: var(--gruvbox-fg) !important;
+}
+.quickaccessmenu_BatteryIcon_3KqVu {
+  color: var(--gruvbox-fg-dim) !important;
+}
+.quickaccessmenu_LowBattery_AtwmU,
+.quickaccessmenu_LowBatteryGauge_-nQfk {
+  color: var(--gruvbox-yellow) !important;
+}
+.quickaccessmenu_ReallyLow_2vxcv {
+  color: var(--gruvbox-red) !important;
+}
+
+/* --- Notifications ------------------------------------------------------ */
+.quickaccessmenu_QuickAccessNotifications_1TQu7,
+.quickaccessmenu_EmptyNotifications_2pgiB {
+  color: var(--gruvbox-fg-dim) !important;
+}
+
+/* --- Footer ------------------------------------------------------------- */
+.footer_QuickAccessFooter_VdbQ_ {
+  background-color: var(--gruvbox-bg-hard) !important;
+  color: var(--gruvbox-fg) !important;
+}
+.quickaccessmenu_FooterBoxShadow_ISUYE {
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* --- Popups ------------------------------------------------------------- */
+.QuickAccessPopupPanel {
+  background-color: var(--gruvbox-bg-soft) !important;
+  color: var(--gruvbox-fg) !important;
+}
+.QuickAccessPopupTitle,
+.QuickAccessPopupContents {
+  color: var(--gruvbox-fg) !important;
+}
+
+/* --- Focus rows --------------------------------------------------------- */
+.quickaccessmenu_PanelSectionRow_1TJv6:is(:focus, .gpfocus) {
+  background-color: var(--gruvbox-focus-overlay) !important;
+  animation: gruvbox-focus-dark 0.5s cubic-bezier(0.17, 0.45, 0.14, 0.83) forwards !important;
+  outline: none !important;
+}

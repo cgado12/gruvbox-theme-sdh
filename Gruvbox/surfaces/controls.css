@@ -1,0 +1,122 @@
+/* Gruvbox - toggles, sliders, progress.
+ *
+ * Resting-state color only. Focus is handled in shared.css (accent focus
+ * indicator on checkbox/switch; settings rows highlight the parent row).
+ *
+ * Slider paint uses --gruvbox-slider, which defaults to the accent, and
+ * --gruvbox-slider-thumb, which defaults to the bar colour. The "Slider Color"
+ * and "Slider Handle" options override those independently, so the bar and
+ * the draggable circle can differ.
+ *
+ * Toggles follow those same two variables: the GamepadDialog rail fill and
+ * the design-system rail highlight use --gruvbox-slider, and the design-system
+ * knob uses --gruvbox-slider-thumb. This replaces Steam's #1a9fff rail fill,
+ * the #01c7f9 -> #3066f5 ON-knob gradient and the #2d5a81 highlight rail.
+ */
+
+/* Progress bars keep the accent. */
+progress,
+progress::-webkit-progress-value {
+  background-color: var(--gruvbox-accent) !important;
+}
+
+/* --- Toggles ------------------------------------------------------------ */
+/* Steam ships two toggle components. Class names below are CSS Loader
+ * mapping names (module_class_hash); CSS Loader rewrites them to the current
+ * Steam hashes on inject, so they survive class-hash churn. */
+
+/* GamepadDialog toggle (role="checkbox"): rail + sliding fill + white knob.
+ * `_2bl0iQ9` is the rail hash in the originalCss snapshot; `mF7P-GaWW84-` is
+ * the current Steam build hash. Both are kept as literal fallbacks because
+ * CSS Loader only remaps the full class names, not partial attribute matches. */
+.gamepaddialog_ToggleRail_2JtC3,
+[class*="_2bl0iQ9"],
+[class*="mF7P-GaWW84-"] {
+  background-color: var(--gruvbox-bg2) !important;
+}
+.gamepaddialog_ToggleRail_2JtC3::before,
+[class*="_2bl0iQ9"]::before,
+[class*="mF7P-GaWW84-"]::before {
+  background-color: var(--gruvbox-slider) !important;
+}
+/* Structural fallback (hash-independent): the toggle root is a role=checkbox
+ * control with exactly two direct div children (rail + knob); DialogCheckbox
+ * uses the same role but is excluded by its stable class name. */
+[role="checkbox"][aria-checked]:not([class*="DialogCheckbox"]) > div:first-child:nth-last-child(2) {
+  background-color: var(--gruvbox-bg2) !important;
+}
+[role="checkbox"][aria-checked]:not([class*="DialogCheckbox"]) > div:first-child:nth-last-child(2)::before {
+  background-color: var(--gruvbox-slider) !important;
+}
+
+/* Design-system toggle (40x16): base rail, Highlight rail, ToggleSwitch knob.
+ * DOM: Toggle > ToggleRail, ToggleRail.Highlight.(On|Off), ToggleSwitch.(On|Off).
+ * Snapshot hashes from originalCss are kept as literal fallbacks. */
+.toggle_ToggleRail_GKYwH,
+[class*="_2Fw7gGOSCr7y9elv8iszxw"],
+[class*="TGphxcMOj6Q-"] {
+  background-color: var(--gruvbox-bg2) !important;
+}
+.toggle_Highlight_2l9tH.toggle_On_1YqUA,
+[class*="_2OUxguuTe-NeOXZXxSNQsw"][class*="_317lekDG36odwSaDLtFQgd"],
+[class*="P4QYg6fp7VQ-"][class*="_4C5QmCMW3EU-"] {
+  background-color: var(--gruvbox-slider) !important;
+}
+.toggle_ToggleSwitch_2mW8B.toggle_On_1YqUA,
+[class*="_3IWp5BnnsY_aMKCxhCjShP"][class*="_317lekDG36odwSaDLtFQgd"],
+[class*="_9dCz1-niBHE-"][class*="_4C5QmCMW3EU-"] {
+  background-color: var(--gruvbox-slider-thumb) !important;
+  background-image: none !important;
+}
+.toggle_ToggleSwitch_2mW8B.toggle_Off_3_gMX,
+[class*="_3IWp5BnnsY_aMKCxhCjShP"][class*="_3blKBzfHJaBz7ksPINK9aq"],
+[class*="_9dCz1-niBHE-"][class*="uWmbIq7PHJs-"] {
+  background-color: var(--gruvbox-bg4) !important;
+}
+
+/* Slider "at a stop" state. */
+[class*="Slider"][class*="Active"] {
+  background-color: var(--gruvbox-slider) !important;
+}
+
+/* Newer slider components draw the filled portion with --left-track-color,
+ * declared on the slider root itself (Steam ships Steam-blue #1a9fff). An
+ * element's own custom-property declaration wins over any inherited value,
+ * so this has to match the root. The root also carries the literal
+ * `SliderTrack` class on both old and current Steam builds (the component
+ * appends it next to the hashed module class). The case-insensitive partial
+ * match is left untranslated by CSS Loader, so it survives class-hash churn;
+ * the snapshot hashes remain as fallbacks for variants without that literal
+ * class. */
+[class*="SliderTrack" i],
+[class*="_2_vG6TwMW2XtyLlTEaODH9"],
+[class*="_1AbErMQt3j46sNGHR3IoCb"] {
+  --left-track-color: var(--gruvbox-slider) !important;
+}
+
+/* Unfilled tracks (SliderTrackDark / trackTone="dark" is overridden here). */
+[class*="SliderTrack"],
+[class*="slidertrack"],
+[class*="SliderTrack" i],
+progress::-webkit-progress-bar,
+input[type="range"]::-webkit-slider-runnable-track {
+  background-color: var(--gruvbox-bg2) !important;
+}
+
+/* Filled portion. */
+[class*="SliderFill"],
+[class*="sliderFill"],
+[class*="SliderTrack"] [class*="Fill"] {
+  background-color: var(--gruvbox-slider) !important;
+}
+
+/* Thumbs / knobs (the circle you drag). */
+[class*="SliderThumb"],
+[class*="sliderThumb"],
+[class*="SliderHandle"],
+[class*="sliderHandle"],
+[class*="SliderKnob"],
+[class*="sliderKnob"],
+input[type="range"]::-webkit-slider-thumb {
+  background-color: var(--gruvbox-slider-thumb) !important;
+}

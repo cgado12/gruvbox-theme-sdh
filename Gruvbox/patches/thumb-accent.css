@@ -1,0 +1,4 @@
+/* Gruvbox slider handle colour - Accent */
+:root {
+  --gruvbox-slider-thumb: var(--gruvbox-accent);
+}

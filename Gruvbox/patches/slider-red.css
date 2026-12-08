@@ -1,0 +1,4 @@
+/* Gruvbox slider colour - Red */
+:root {
+  --gruvbox-slider: var(--gruvbox-red);
+}
